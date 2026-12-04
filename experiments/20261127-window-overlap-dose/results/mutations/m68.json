@@ -1,0 +1,17 @@
+{
+ "run_id": "synth-20261130T125718-60",
+ "mutate": [
+  "m68"
+ ],
+ "P-SWAP": {
+  "passed": false,
+  "cells": 51,
+  "differing": 21,
+  "same_panel": true,
+  "child_swap_A5": true,
+  "A5_differs_from_u": true,
+  "seconds": 69.4197154045105
+ },
+ "seconds": 69.4197154045105,
+ "all_passed": false
+}

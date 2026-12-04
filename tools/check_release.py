@@ -51,13 +51,14 @@ ALLOWED_RAW = {
     # synthetic key presses (seed 20261107) and the expected symbol traces of the conformance check
     "kit/symbols/conformance/data/inputs.json.gz", "kit/symbols/conformance/data/expected.json.gz",
 }
-FIGDATA = re.compile(r"paper/figdata/fig\d+_[a-z0-9_]+\.csv")  # aggregate values plotted in the manuscript's figures
+FIGDATA = re.compile(r"paper/figdata/fig(\d+|_step)_[a-z0-9_]+\.csv")  # aggregate values plotted in the manuscript's figures
 MAX_BYTES = 2 * 1024 * 1024
 LARGE_OK = {  # aggregate summaries over the grids of k, structure and tau; the synthetic conformance traces
     "experiments/20261104-coauthor-ml-improve/results/summary.json",
     "experiments/20261104-timeseries-tau-extend/results/summary.json",
     "experiments/20261106-tau-mode-candidate/results/summary.json",
     "experiments/20261107-structure-deficit-test/results/summary.json",
+    "experiments/20261127-window-overlap-dose/results/summary.json",  # the 21 columns of the comparison of steps
     "kit/symbols/conformance/data/expected.json.gz",
 }
 LARGE_MAX = 10 * 1024 * 1024
@@ -65,8 +66,10 @@ IMAGES = re.compile(r"docs/media/symbols(_ja)?\.gif")  # animations drawn by too
 GZ_TEXT = {"kit/symbols/conformance/data/inputs.json.gz", "kit/symbols/conformance/data/expected.json.gz"}
 PANEL_MIN = 9
 BIG = 30
-_SENS = r"experiments/2026111[0-3]-(per-person-sensitivity|sensitivity-mode-decomposition|sensitivity-ten-seeds|" \
-        r"null-from-shared)/results/"
+_SENS = r"experiments/(2026111[0-3]-(per-person-sensitivity|sensitivity-mode-decomposition|sensitivity-ten-seeds|" \
+        r"null-from-shared)|20261130-gain-source)/results/"
+_EYE = r"experiments/(20261122-per-person-weight-eye|20261126-per-person-weight-eye-v2)/results/"
+_GAIN = r"experiments/20261130-gain-source/"
 SYNTHETIC = [  # (file, place in the JSON, reason); [#] stands for any index, # for any numeric key
     (_SENS + r"(replicates/\d+|rerep_\d+)\.json", r"/(lams|planted|writers)", "synthetic writers of one replicate"),
     (_SENS + r"summary\.json", r"/cells(\[#\]/values/(main|g))?",
@@ -75,6 +78,17 @@ SYNTHETIC = [  # (file, place in the JSON, reason); [#] stands for any index, # 
     (_SENS + r"(plan|summary|provenance)\.json", r"/(plan/|plan\.json/content/)?(kept|rows)", "plan of the replicates"),
     (_SENS + r"gate(_parts/[^/]+)?\.json", r"(/alphas/#/per_seed\[#\])?/b",
      "synthetic writers of the gate of the second null"),
+    (_EYE + r"(hpz2/)?d9_null[12]\.json", r"/rows(\[#\]/d)?",
+     "strands and steps of the synthetic design, and values over the 40 synthetic writers of one row"),
+    (_EYE + r"report/d6\.json", r"/d9/#(\[#\]/d)?", "the same, as copied into the report"),
+    (_EYE + r"report/d6\.json", r"/(adjacent_drift/E[13]|gates/E[13]/gates|judgments|paper3)",
+     "cells, gates and readings of the synthetic calibration"),
+    (_GAIN + r"results/summary\.json", r"/S/#/(cells/[A-Z]_[0-9.]+/m|U/[A-Z]_[0-9.]+/U_s)",
+     "one value per seed (10 seeds) or per replicate of the synthetic cells"),
+    (_GAIN + r"results/readings\.json", r"/text/other_edits", "edits of the manuscript's sentences"),
+    (_GAIN + r"results/plan\.json", r"/seeds", "the seeds of the synthetic cells"),
+    (r"experiments/(20261127-window-overlap-dose|20261130-gain-source)/results/provenance\.json", r"/git_dirty_paths",
+     "file names changed in the work tree at run time"),
     (r"kit/symbols/constants\.json", r"/key_categories/feature", "list of key categories"),
     (r"\.zenodo\.json", r"", "archive metadata"),
 ]
@@ -84,11 +98,17 @@ BIG_OBJECTS = [  # (file, place, reason)
      "positive control on synthetic data"),
     (r"experiments/20261106-tau-mode-candidate/results/selftest\.json", r"", "the named checks of the self-test"),
     (_SENS + r"(plan|summary)\.json", r"/(plan/)?seconds", "run time of each replicate"),
+    (_EYE + r"report/d6\.json", r"/secondary/#", "strands and steps of the synthetic calibration"),
+    (r"experiments/20261127-window-overlap-dose/results/e2e_synth\.json", r"/steps",
+     "steps of the end-to-end run on synthetic data (fit, residual and extra for each of the 21 columns)"),
+    (_GAIN + r"results/provenance\.json", r"/replicates", "SHA-256 of the replicate files"),
+    (_GAIN + r"scripts/pins\.json", r"", "SHA-256 of the reused replicate files"),
 ]
 TABLES = {  # files whose tables of 9 or more rows were read: rows are cells of the designs, settings, checks or
            # manuscript tables, not writers. A table of 9 or more rows anywhere else is reported.
     "README.md",
     "README.ja.md",
+    "paper/main.tex",
     "paper/supplement.tex",
     "experiments/20261103-coauthor-per-person/conditions.md",
     "experiments/20261103-coauthor-per-person/notes.md",
@@ -118,6 +138,15 @@ TABLES = {  # files whose tables of 9 or more rows were read: rows are cells of 
     "experiments/20261112-selection-split-and-smoothing/results/sym_tables.md",
     "experiments/20261112-selection-split-and-smoothing/results/tables.md",
     "experiments/20261113-null-from-shared/conditions.md",
+    "experiments/20261122-per-person-weight-eye/conditions.md",
+    "experiments/20261126-per-person-weight-eye-v2/conditions.md",
+    "experiments/20261126-per-person-weight-eye-v2/notes.md",
+    "experiments/20261127-window-overlap-dose/conditions.md",
+    "experiments/20261127-window-overlap-dose/notes.md",
+    "experiments/20261127-window-overlap-dose/results/tables.md",
+    "experiments/20261130-gain-source/conditions.md",
+    "experiments/20261130-gain-source/notes.md",
+    "experiments/20261130-gain-source/results/tables.md",
 }
 ID_ALLOWED = {"kit/symbols/hashes/cs1_2021_sha256.csv": {"cs1-2021-subject"},
               "kit/symbols/hashes/coauthor_sha256.csv": {"coauthor-session"}}
@@ -125,10 +154,12 @@ CSV_HEADERS = {  # the allowed CSV files must keep these columns (and only hashe
     "kit/symbols/hashes/coauthor_sha256.csv": "session_id,n_blocks,n_rows,sha256_symbols,sha256_rows,in_analysis",
     "kit/symbols/hashes/cs1_2021_sha256.csv": "subject_assignment,n_blocks,n_rows,sha256_symbols,sha256_rows",
 }
-FIGDATA_HEADERS = ("k,model,pp_minus_shared,pp_minus_chain", "k,pp_minus_shared,pp_minus_chain")
+FIGDATA_HEADERS = ("k,model,pp_minus_shared,pp_minus_chain", "k,pp_minus_shared,pp_minus_chain", "step,shrink,stay")
 FIGDATA_MAX_ROWS = 30
 CONSECUTIVE_OK = [  # (file, place) of objects keyed by consecutive integers that are not writers
     (r"experiments/20261107-unsmoothed-residual-check/results/(summary|parts/res\.(coauthor|cs1)\.[onu])\.json",
+     r".*/acf_[xy]", "lags 1 to 10"),
+    (r"experiments/20261127-window-overlap-dose/results/(summary|parts/res\.coauthor\.[A-Z0-9-]+)\.json",
      r".*/acf_[xy]", "lags 1 to 10"),
     (_SENS + r"provenance\.json", r"/seconds", "run time of each replicate"),
 ] 

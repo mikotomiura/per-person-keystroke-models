@@ -1,0 +1,18 @@
+{
+ "run_id": "20261130T133605-938",
+ "dataset": "coauthor",
+ "column": "A10",
+ "ds_check": {
+  "checked": 17,
+  "mismatched": 0
+ },
+ "series_total": 875,
+ "series_over_chunk": 0,
+ "panel_series_rows_median": {
+  "median": 63.0,
+  "q25": 59.0,
+  "q75": 69.0,
+  "n": 735
+ },
+ "seconds": 3.747577667236328
+}

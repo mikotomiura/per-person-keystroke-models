@@ -1,0 +1,14 @@
+{
+ "run_id": "synth-20261130T125718-60",
+ "mutate": [
+  "m63"
+ ],
+ "P-PHASE": {
+  "passed": false,
+  "series_checked": 24,
+  "mismatched": 20,
+  "seconds": 0.012991189956665039
+ },
+ "seconds": 0.012991189956665039,
+ "all_passed": false
+}

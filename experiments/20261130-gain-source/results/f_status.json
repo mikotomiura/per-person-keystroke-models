@@ -1,0 +1,34 @@
+{
+ "run_id": "20261203T110019-4830",
+ "seed": 2026110401,
+ "code_hash": "06f29ac5a18becddb51d5492d196730ad8f2ec62d7ace2e23babbca4b31bbca5",
+ "stopped": null,
+ "tau_raw_sha256": "4c689c9d3a7bcde73b7c21d783fc806f8283e5514adccce5ad7f567812036dcf",
+ "panel_n": 17,
+ "seconds_pools": 189.16599130630493,
+ "P-REPRO": {
+  "passed": true,
+  "n": 17,
+  "max_rel_diff": 0.0
+ },
+ "P-G3": {
+  "passed": true,
+  "abs_diff": {
+   "5": 0.0,
+   "15": 0.0
+  }
+ },
+ "seconds_writers": 3.829071044921875,
+ "P-TILTRUN": {
+  "passed": true,
+  "unsolved_n": 0,
+  "unsolved_writers": 0,
+  "unsolved_taus": []
+ },
+ "pool_full_diag": {
+  "winner": "rand7",
+  "nonconv": 1
+ },
+ "raw_sha256": "dedf57b567346f3b5d48e7fda696cada8bcb8ab8345a7dcea1c98af6cc5990ee",
+ "seconds": 193.16813135147095
+}

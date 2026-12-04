@@ -1,0 +1,178 @@
+{
+ "run_id": "20261203T110019-4830",
+ "summary_sha256": "8892c2d3383ac4df06d17ac98228ce81a5091d4c2a835b6a162e5db140e9b770",
+ "words": {
+  "F": "a gain between a tenth and half as large as the per-person gain at $k=5$ and a gain at least half as large as the per-person gain at $k=15$",
+  "S_W": "one to three times the planted size at $k=5$ and at least three times the planted size at $k=15$",
+  "S_P": "one to three times the planted size at $k=5$ and less than the planted size at $k=15$",
+  "s16_marks": {
+   "W_k5": {
+    "top_end": false,
+    "seed_stable": false,
+    "s16_phrase": null,
+    "s16_seed_phrase": "not stable across seeds, 7 of 10 in this band"
+   },
+   "W_k15": {
+    "top_end": false,
+    "seed_stable": true,
+    "s16_phrase": null,
+    "s16_seed_phrase": null
+   },
+   "P_k5": {
+    "top_end": false,
+    "seed_stable": false,
+    "s16_phrase": null,
+    "s16_seed_phrase": "not stable across seeds, 6 of 10 in this band"
+   },
+   "P_k15": {
+    "top_end": false,
+    "seed_stable": false,
+    "s16_phrase": null,
+    "s16_seed_phrase": "not stable across seeds, 3 of 10 in this band"
+   }
+  }
+ },
+ "marks_sentence": true,
+ "text": {
+  "heading": "Two post hoc checks: a frequency tilt and synthetic writers",
+  "label": "sec:res-source",
+  "p1": {
+   "where": "first paragraph of the new subsection (moved from Section 4.6)",
+   "first_sentence_old": "Two earlier checks bear on why the same-structure comparison is weak.",
+   "first_sentence_new": "An earlier check bears on the same-structure gain.",
+   "note": "move the first two sentences of the first paragraph of Section 4.6; the third stays in 4.6"
+  },
+  "p2": "We added two checks after seeing the results (post hoc); their conditions, reading rules and these sentences were committed before their computation (details in \\Sref{16}). They report sizes and do not test the reading of Section~\\ref{sec:res-chain}. First, we tilted the emissions of the shared \\hmmthree{}, without refitting, so that its symbol frequencies match the writer's training frequencies shrunk toward the shared model's ($\\tau$ chosen on other writers). Its gain over the same shared model is a cheap per-person baseline, not a part of the per-person gain; frequencies also differ through device, task, topic and time. Second, we built synthetic writers from the generator of the second null (Section~\\ref{sec:res-sens}) with differences of $3\\times10^{-2}$ nats per symbol that are stable for a writer, persist over about ten sessions, or change with every session. The last kind is not available to a per-person fit from earlier sessions and serves as the control; the paired comparison also includes losses it causes and the choice of shrinkage. About 0.60 / 0.39 of a persisting difference is shared with the evaluation sessions at $k=5$ / 15. This generator plants at most about 0.06 nats per symbol (median at full mixing), smooths about 2.4 times as strongly as the real panel and has no topics or devices, so synthetic gains are read relative to the planted size, not against the real gain.",
+  "p3": "The tilted shared model gained 0.050 / 0.104 nats per symbol over the shared \\hmmthree{}, 0.26 / 0.63 times the per-person gain of 0.188 / 0.165 (ratio of medians over the same 17 writers; per writer, the per-person gain minus the tilted one had a median of 0.189 / 0.097 and was positive for 16 and 17 of 17 writers): a gain between a tenth and half as large as the per-person gain at $k=5$ and a gain at least half as large as the per-person gain at $k=15$. Against the control, the difference in the per-person \\hmmthree{} gain was 2.47 / 4.04 times the planted size with stable differences between writers (one to three times the planted size at $k=5$ and at least three times the planted size at $k=15$) and 1.08 / 0.73 with differences that persist over about ten sessions (one to three times the planted size at $k=5$ and less than the planted size at $k=15$), at a planted size of $3\\times10^{-2}$ (medians over ten seeds paired by generator and fitting). Some of these words are not stable across seeds or rest on the largest shrinkage (\\Sref{16}).",
+  "moved_to_s16": [],
+  "words": {
+   "p2": 219,
+   "p3": 176,
+   "p23": 395,
+   "other": {
+    "contribution (1)": 24,
+    "discussion, first sentence": 1,
+    "Section 3.5 paragraph 'The study consists of four analyses'": 4,
+    "limitations, post hoc list": 4,
+    "list of supplement sections (main.tex)": 11,
+    "limitations, synthetic item": 9,
+    "abstract, right after the fixed post hoc list sentence": 9
+   },
+   "other_total": 62
+  },
+  "within": {
+   "p23": true,
+   "other": true
+  },
+  "other_edits": [
+   {
+    "where": "contribution (1)",
+    "old": "since the per-person \\hmmthree{} itself loses to the own chain for every writer, the gain mostly measures how weak the same-structure shared model is",
+    "new": "since the per-person \\hmmthree{} itself loses to the own chain for every writer, the gain does not show that per-person modelling of sequence structure is needed; two post hoc checks report its size against a frequency tilt and in synthetic writers but do not test this reading (Section~\\ref{sec:res-source})"
+   },
+   {
+    "where": "discussion, first sentence",
+    "old": "most of the per-person gain that a same-structure comparison shows is a product of that comparison",
+    "new": "the per-person gain that a same-structure comparison shows is not evidence for per-person modelling of sequence structure"
+   },
+   {
+    "where": "Section 3.5 paragraph 'The study consists of four analyses'",
+    "old": "fourteen later checks",
+    "new": "fifteen later checks"
+   },
+   {
+    "where": "Section 3.5 paragraph 'The study consists of four analyses'",
+    "old": "Six changes",
+    "new": "Seven changes"
+   },
+   {
+    "where": "Section 3.5 paragraph 'The study consists of four analyses'",
+    "old": "four additions",
+    "new": "five additions"
+   },
+   {
+    "where": "Section 3.5 paragraph 'The study consists of four analyses'",
+    "old": "and the score without first symbols",
+    "new": ", the score without first symbols and the checks of Section~\\ref{sec:res-source}"
+   },
+   {
+    "where": "Section 3.5 paragraph 'The study consists of four analyses'",
+    "old": "not counted among the six changes",
+    "new": "not counted among the seven changes (both places)"
+   },
+   {
+    "where": "supplement S8",
+    "old": "The fourteen later checks, counted as listed:",
+    "new": "The fifteen later checks, counted as listed:"
+   },
+   {
+    "where": "supplement S8",
+    "old": "(end of the enumerate list)",
+    "new": "\\item Sizes of the same-structure gain: a frequency tilt and synthetic writers, two checks counted as one later check (S16)."
+   },
+   {
+    "where": "supplement S8",
+    "old": "Six changes were made after seeing results:",
+    "new": "Seven changes were made after seeing results:"
+   },
+   {
+    "where": "supplement S8",
+    "old": "(f) the score without first symbols was added last.",
+    "new": "(f) the score without first symbols was added last. (g) The checks of S16 were added after a review of the revised manuscript."
+   },
+   {
+    "where": "supplement S8",
+    "old": "Changes (c) to (f) are marked post hoc",
+    "new": "Changes (c) to (g) are marked post hoc"
+   },
+   {
+    "where": "limitations, post hoc list",
+    "old": "the symmetric refit, its controls, the second null and the ratios to the smoothing effect came after seeing results",
+    "new": "the symmetric refit, its controls, the second null, the ratios to the smoothing effect and the checks of Section~\\ref{sec:res-source} came after seeing results"
+   },
+   {
+    "where": "Code availability",
+    "old": "other than \\Sref{14} and \\Sref{15}",
+    "new": "other than \\Sref{14} to \\Sref{16}"
+   },
+   {
+    "where": "Code availability",
+    "old": "The code and aggregate values of \\Sref{14} and \\Sref{15}",
+    "new": "The code and aggregate values of \\Sref{14} to \\Sref{16}"
+   },
+   {
+    "where": "list of supplement sections (main.tex)",
+    "old": "contains sections S1--S15:",
+    "new": "contains sections S1--S16:"
+   },
+   {
+    "where": "list of supplement sections (main.tex)",
+    "old": "(before the final full stop of that list)",
+    "new": "; S16, two post hoc checks: a frequency tilt and synthetic writers"
+   },
+   {
+    "where": "list of supplement sections (main.tex)",
+    "old": "S1--S15",
+    "new": "S1--S16"
+   },
+   {
+    "where": "limitations, synthetic item",
+    "old": "it has no variation between writers in record shape or topic and no drift between sessions; only transition differences were planted",
+    "new": "it has no variation between writers in record shape or topic and no drift between sessions; only transition differences were planted (the synthetic writers of Section~\\ref{sec:res-source} add differences between sessions)"
+   },
+   {
+    "where": "abstract, right after the fixed post hoc list sentence",
+    "old": null,
+    "new": "Two further checks were also added after seeing results."
+   }
+  ],
+  "s16_title": "Sizes of the same-structure gain: a frequency tilt and synthetic writers (post hoc)",
+  "s16_moved_phrases": [
+   "this is one tilt, not a fitted adaptation",
+   "the per-person fit at τ = 0 starts from the shared model"
+  ]
+ },
+ "f_ok": true,
+ "s_ok": true,
+ "n_seeds": 10
+}

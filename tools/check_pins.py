@@ -11,6 +11,7 @@ Usage: python3 -I -B tools/check_pins.py
    them in several ways (a path, a path relative to another experiment, a bare file name). For each record:
    - if a file of that name exists in the release, some file of that name must have the recorded SHA-256, either as
      released or with CRLF line ends (the computations run on Windows saw CRLF files), unless KNOWN_LATER lists it;
+     provenance files in subdirectories of results/ (other machines, earlier versions) are read too;
    - if no file of that name exists, the name must be listed in OUTSIDE (the data, the holdout list and the
      per-writer files kept by the authors). Any other missing file fails.
    Records are matched by content, not by path: check 1 is the check of exact paths for the reused code.
@@ -31,6 +32,13 @@ KNOWN_LATER = {
         "the report script was extended on 2026-11-11 to read the six added replicates (plan_add.json); "
         "it summarizes the replicate files and does not fit models",
     ("experiments/20261110-per-person-sensitivity/results/provenance.pre.json", "sens_report.py"): "same as above",
+    ("experiments/20261122-per-person-weight-eye/results/provenance.report.null1.json", "d9.py"):
+        "after the run, on 2026-11-25, only the docstring's description of the order of draws was corrected; "
+        "the code is unchanged",
+    ("experiments/20261127-window-overlap-dose/results/provenance.json", "conditions.md"):
+        "the eighth version of the conditions, written after the result was read (a recorded deviation), only moved "
+        "the place of the prespecified sentences in the manuscript; the recorded SHA-256 is the version in force at "
+        "run time",
 }
 OUTSIDE = {  # file name -> why it is not in the release
     "holdout.json": "list of holdout writers (redrawn by the scripts from the data and the seed)",
@@ -86,8 +94,8 @@ def check_provenance():
     by_name = release_files()
     counts = {"match": 0, "match_crlf": 0, "known_later": 0, "outside": 0}
     bad = []
-    provs = sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "experiments", "*", "results",
-                                                                            "provenance*.json")))
+    provs = sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "experiments", "*", "results", "**",
+                                                                            "provenance*.json"), recursive=True))
 
     def record(prov, key, v):
         name = re.split(r"[\\/:]", key)[-1]

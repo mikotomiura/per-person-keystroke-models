@@ -7,7 +7,7 @@ abstract: >-
   the same structure and with the writer's own first-order Markov chain, on public co-writing (CoAuthor) and
   programming (CS1) keystroke data coded per second over overlapping 30-second windows.
   The archive holds the symbolization kit with per-record hashes of the symbols, the fitting and evaluation code of
-  four analyses and twelve later checks, the conditions committed before each computation (in Japanese, with an
+  four analyses and fifteen later checks, the conditions committed before each computation (in Japanese, with an
   English summary), the aggregate and synthetic results, checks of the SHA-256 records, and the manuscript sources.
   The data and per-writer values of real writers are not included.
 authors:
@@ -19,10 +19,10 @@ license:
   - MIT
   - Apache-2.0
   - CC-BY-4.0
-doi: 10.5281/zenodo.24395569
+doi: 10.5281/zenodo.24817852
 repository-code: "https://github.com/mikotomiura/per-person-keystroke-models"
-version: 1.0.0
-date-released: 2026-11-20
+version: 1.1.0
+date-released: 2026-12-04
 keywords:
   - personalization
   - user modelling

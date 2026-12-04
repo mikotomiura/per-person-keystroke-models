@@ -1,0 +1,36 @@
+{
+ "run_id": "synth-20261130T125718-60",
+ "mutate": [
+  "m75"
+ ],
+ "P-READ": {
+  "passed": false,
+  "checks": {
+   "edge_step_only": false,
+   "edge_count_only": true,
+   "edge_ratio_big": true,
+   "construction_negative_is_out": true,
+   "phi_cut_points": false,
+   "three_or_more": false,
+   "no_shrink": true,
+   "m_below_12": true,
+   "combine": true,
+   "table_rows": false,
+   "phrases": false,
+   "words_from_table": true,
+   "reservations_three_places": false,
+   "type1_residual_no_conclusion": false,
+   "after_result_phrases": true,
+   "type1_colC_c2a_not_pos": false,
+   "reservation_phrases": true,
+   "nohead_phrase": true,
+   "classify": true,
+   "boundary": true,
+   "supplement_expectation_note": false,
+   "supplement_position_note": true
+  },
+  "seconds": 0.1015477180480957
+ },
+ "seconds": 0.1015477180480957,
+ "all_passed": false
+}

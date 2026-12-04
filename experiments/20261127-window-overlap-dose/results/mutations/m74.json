@@ -1,0 +1,15 @@
+{
+ "run_id": "synth-20261130T125718-60",
+ "mutate": [
+  "m74"
+ ],
+ "P-PAIR": {
+  "passed": false,
+  "common_ok": true,
+  "paired_ok": false,
+  "missing_word": "欠けがある",
+  "seconds": 0.009392976760864258
+ },
+ "seconds": 0.009392976760864258,
+ "all_passed": false
+}

@@ -1,0 +1,321 @@
+{
+ "word": "列 C でも同じ程度に縮む",
+ "word_en": "the gap shrank about as much at an equal number of symbols",
+ "cells": {
+  "5": {
+   "word": "列 C でも同じ程度に縮む",
+   "m": 17,
+   "shrink": {
+    "5": 0.09364754962909405,
+    "10": 0.10943078816913188,
+    "15": 0.13864902537180068,
+    "30": 0.17314048315652886
+   },
+   "stay": {
+    "5": -0.0029336950956735386,
+    "10": -0.06603107907530048,
+    "15": -0.020157364385931187,
+    "30": -0.008446185832232
+   },
+   "phi": {
+    "5": -0.03132698193698503,
+    "10": -0.6034049482787739,
+    "15": -0.145384104445576,
+    "30": -0.048782270201915556
+   },
+   "stay_pos": 0,
+   "count_G_C30_gt_A30": 8,
+   "count_G_A1_gt_A30": 16,
+   "stay_R_ar3_30": -0.0017277071477603823,
+   "C2a_medians": {
+    "A1": -0.5581225823478454,
+    "A5": -0.1706757338672521,
+    "A10": 0.015270182329300441,
+    "A15": 0.12129900389746373,
+    "A30": 0.29785493017009435,
+    "C5": -0.3947688992463474,
+    "C10": -0.34168607913360693,
+    "C15": -0.20668693442628183,
+    "C30": -0.047341377561747944
+   },
+   "R1P_medians": {
+    "A1": 0.7173851691340081,
+    "A5": 0.27435898558044824,
+    "A10": 0.014104642943814971,
+    "A15": -0.05948178728142173,
+    "A30": -0.30863303748266224,
+    "C5": 0.501730270840324,
+    "C10": 0.33076162286026856,
+    "C15": 0.36019931813526007,
+    "C30": 0.06431409632893992
+   },
+   "G_medians": {
+    "A1": 0.1401511616832758,
+    "A10": 0.0551066228019621,
+    "A15": 0.05390392461567406,
+    "A30": 0.042579193515155156,
+    "A5": 0.09015360751723223,
+    "C10": 0.06143569540464,
+    "C15": 0.06160976655864725,
+    "C30": 0.014910048083926819,
+    "C5": 0.05897818733816118,
+    "P1-10": 0.04994503866870259,
+    "P1-15": 0.09167750807726827,
+    "P1-30": 0.002218561641526673,
+    "P1-5": 0.15418928097833906,
+    "P3-10": 0.04261320648156075,
+    "P3-15": 0.022330661693200415,
+    "P3-30": 0.0015177374757213702,
+    "P3-5": 0.1275148797792527
+   }
+  },
+  "15": {
+   "word": "列 C でも同じ程度に縮む",
+   "m": 17,
+   "shrink": {
+    "5": 0.043015624653586215,
+    "10": 0.03512282201891259,
+    "15": 0.005978727565690289,
+    "30": 0.11092480753492606
+   },
+   "stay": {
+    "5": 0.031630767626709244,
+    "10": -0.010670266445969245,
+    "15": -0.040055274708130195,
+    "30": -0.005343084142176879
+   },
+   "phi": {
+    "5": 0.735332053909211,
+    "10": -0.30379866515918413,
+    "15": -6.699632031737427,
+    "30": -0.04816852299242928
+   },
+   "stay_pos": 1,
+   "count_G_C30_gt_A30": 8,
+   "count_G_A1_gt_A30": 13,
+   "stay_R_ar3_30": -0.003354477368387343,
+   "C2a_medians": {
+    "A1": -0.5662586146523129,
+    "A5": -0.22028907228535288,
+    "A10": -0.06580227954454854,
+    "A15": 0.02053890624067556,
+    "A30": 0.14034827735342326,
+    "C5": -0.4607066087178583,
+    "C10": -0.436977206841102,
+    "C15": -0.35523116812846756,
+    "C30": -0.24732335986408716
+   },
+   "R1P_medians": {
+    "A1": 0.7551270210338702,
+    "A5": 0.4000150108992455,
+    "A10": 0.1657463359104523,
+    "A15": 0.12115778726417736,
+    "A30": -0.08559451745392788,
+    "C5": 0.6316714264218184,
+    "C10": 0.5529757898216793,
+    "C15": 0.5292091490831992,
+    "C30": 0.44755905139232033
+   },
+   "G_medians": {
+    "A1": 0.1554309829186149,
+    "A10": 0.11061111539793989,
+    "A15": 0.13822582931809912,
+    "A30": 0.09597092694440801,
+    "A5": 0.11662503095784582,
+    "C10": 0.12424241143314096,
+    "C15": 0.10681191758171127,
+    "C30": 0.10560730189196643,
+    "C5": 0.12502947381117102,
+    "P1-10": 0.20812997923503107,
+    "P1-15": 0.2720604572216607,
+    "P1-30": 0.037123363835587675,
+    "P1-5": 0.23565819697282037,
+    "P3-10": 0.0949686040662171,
+    "P3-15": 0.07735216483987783,
+    "P3-30": 0.019611277607735733,
+    "P3-5": 0.16577929155772886
+   }
+  }
+ },
+ "construction": {
+  "m": 17,
+  "expectation": {
+   "D_s": {
+    "m": 17,
+    "paired_C_minus_A": {
+     "5": 0.2793647310243067,
+     "10": 0.5185089849152821,
+     "15": 0.5298289897182751,
+     "30": 0.6822696509118623
+    },
+    "ok": true
+   },
+   "rho_x": {
+    "m": 17,
+    "paired_C_minus_A": {
+     "5": 0.07791363326586088,
+     "10": 0.127235509581424,
+     "15": 0.0687408909061546,
+     "30": 0.47949641700880025
+    },
+    "ok": true
+   },
+   "rho_y": {
+    "m": 17,
+    "paired_C_minus_A": {
+     "5": 0.13095633417063235,
+     "10": 0.34104341195534293,
+     "15": 0.3013897094776319,
+     "30": 0.15141752214081955
+    },
+    "ok": true
+   }
+  },
+  "as_expected": true,
+  "M_missing": false,
+  "levels": {
+   "A1": 1.1905485866165688,
+   "A5": 0.5249442148584972,
+   "A10": 0.2742387889927255,
+   "A15": 0.11344693199126543,
+   "A30": 0.040998221558910974,
+   "C5": 1.1251929205544675,
+   "C10": 0.8837482639451336,
+   "C15": 0.814112640107146,
+   "C30": 0.5339294990788203
+  },
+  "monotone_pairs": 4,
+  "i": true,
+  "ii": {
+   "5": {
+    "level_C": 1.1251929205544675,
+    "paired_C_minus_A": 0.47170561959709434,
+    "ok": true
+   },
+   "10": {
+    "level_C": 0.8837482639451336,
+    "paired_C_minus_A": 0.6349536051567114,
+    "ok": true
+   },
+   "15": {
+    "level_C": 0.814112640107146,
+    "paired_C_minus_A": 0.6089400234007091,
+    "ok": true
+   },
+   "30": {
+    "level_C": 0.5339294990788203,
+    "paired_C_minus_A": 0.5105038678503804,
+    "ok": true
+   }
+  },
+  "ii_ok": true,
+  "passed": true
+ },
+ "type": "2",
+ "type_name": "この比べでは、記号の数をそろえると同じ程度に縮み、差が残るという予測を支えない形",
+ "loo": {
+  "5": {
+   "same": 17,
+   "m": 17,
+   "threshold": 12
+  },
+  "15": {
+   "same": 8,
+   "m": 17,
+   "threshold": 12
+  }
+ },
+ "interval": {
+  "5": {
+   "ci": [
+    -0.052084558582006,
+    0.06313390250114104
+   ],
+   "spans_zero": true
+  },
+  "15": {
+   "ci": [
+    -0.15153091713562072,
+    0.18898987906521647
+   ],
+   "spans_zero": true
+  }
+ },
+ "word_nohead": "列 C でも同じ程度に縮む",
+ "word_tau10000": "列 C でも同じ程度に縮む",
+ "word_C1": "割れる",
+ "word_C3": "割れる",
+ "boundary": {
+  "classes": {
+   "1": "両方正でない",
+   "5": "両方正でない",
+   "10": "混ざる",
+   "15": "両方正",
+   "30": "両方正"
+  },
+  "s_star": 15,
+  "r1_minus_pool_classes": {
+   "1": "両方正",
+   "5": "両方正",
+   "10": "両方正",
+   "15": "混ざる",
+   "30": "両方正でない"
+  },
+  "share": {
+   "5": 0.9411764705882353,
+   "15": 0.6470588235294118
+  },
+  "mixed_below": [
+   10
+  ],
+  "r1p_at_s_star": "混ざる",
+  "colC_at_s_star": "両方正でない"
+ },
+ "sentences": {
+  "new_section_first_two": "In unsmoothed symbols, we compared the same number of symbols taken either at a coarser step or from a contiguous stretch at the 1-second step, with the step (window overlap, prediction horizon and time covered by the same number of symbols, not separated); this was not checked in the smoothed symbols of the main analysis, and the construction check (lag-1 mutual information minus that of shuffled symbols) only checks that the step changed the dependence of consecutive symbols, not that the independent information was matched. The reading rules were not checked on synthetic data.",
+  "new_section_result": "In unsmoothed symbols, the median paired difference between the same number of symbols from a contiguous stretch at the 1-second step and the non-overlapping windows was -0.008 / -0.005, small against the median shrinkage of 0.173 / 0.111 (ratio -0.05 / -0.05), with the step's components not separated; the same number of symbols did not carry the same independent information, and a per-person fit may learn little from such a short stretch.",
+  "new_section_result_reservations": [
+   "(Same word in 17 of 17 and 8 of 17 leave-one-writer-out medians, k = 5 / k = 15; the scores were not refitted.)",
+   "(The word is unstable when one writer is left out.)",
+   "(The interval spans zero in at least one cell.)"
+  ],
+  "new_section_after_result": [
+   "(The contiguous stretch at the 30-second step lasts 21 s in the median.)",
+   "With the structure fixed at the three-state AR-HMM, the per-person data carried a median weight of 1.0e-04 / 0.031 and 3.5e-04 / 0.001 in the 30-second columns with τ chosen on others (0.010 / 0.031 and 0.010 / 0.031 at τ = 10,000), and for the three-state HMM that decides the type 0.512 / 1.000 and 0.095 / 1.000 (k = 5 / k = 15); because a small weight can make the comparison with the fixed AR-HMM uninformative at so few symbols, this study does not judge whether the gap vanishes against a shared structure that can carry the dependence (values in Supplement S<n>)."
+  ],
+  "discussion_replace": {
+   "old": "The weak comparison is likely not specific to keystrokes: features computed over overlapping windows make consecutive inputs dependent, and a shared model whose structure misses that dependence makes a per-person fit look good. We have not checked this in other domains.",
+   "new": "In unsmoothed symbols, at an equal number of symbols, the median paired difference in the same-structure gain between the 1-second step and non-overlapping windows was small against their shrinkage, with the step's components not separated and the same number of symbols not carrying the same independent information. We had guessed that the step, rather than the number of symbols, drives this shrinkage; in this comparison, the prediction that a gap remains at an equal number of symbols was not supported."
+  },
+  "main_223": {
+   "delete": ", which may also reflect the smaller amount of data",
+   "add": "In unsmoothed symbols and in this comparison, with the step's components not separated, the median paired difference in the per-person gain over the shared HMM between the same number of symbols from a contiguous stretch at the 1-second step and the non-overlapping windows was small against the shrinkage (ratio -0.05 / -0.05), and the same number of symbols did not carry the same independent information (Section X)."
+  },
+  "main_223_reservations": [
+   "(Same word in 17 of 17 and 8 of 17 leave-one-writer-out medians, k = 5 / k = 15; the scores were not refitted.)",
+   "(The word is unstable when one writer is left out.)",
+   "(The interval spans zero in at least one cell.)"
+  ],
+  "contribution_add": "In an added comparison in unsmoothed symbols, conditioned on the known ends and with the step's components not separated, the prediction that a difference in the same-structure gain between steps remains at an equal number of symbols was not supported; the same number of symbols did not carry the same independent information (Section X).",
+  "contribution_reservations": [
+   "(Same word in 17 of 17 and 8 of 17 leave-one-writer-out medians, k = 5 / k = 15; the scores were not refitted.)",
+   "(The word is unstable when one writer is left out.)",
+   "(The interval spans zero in at least one cell.)"
+  ],
+  "main_136_insert": ", except the comparison of steps in Section X, which uses unsmoothed symbols",
+  "main_337_insert": "; a 10-second step was among those we varied in unsmoothed symbols (Section X), but other parts of their symbolization differ",
+  "abstract_replace": {
+   "old": "the second smoothing variant, these synthetic writers and wider candidate grids were added after seeing results",
+   "new": "the second smoothing variant, these synthetic writers, wider candidate grids and a comparison of steps in unsmoothed symbols were added after seeing results"
+  },
+  "recommendation1_boundary_colA": [
+   "In unsmoothed symbols, when symbols were made from the same recording time at a grid step of 15 s or longer (fewer symbols at longer steps), the median difference favoured the per-person HMM over the person's own first-order chain in both cells (share of writers favouring the per-person HMM at 15 s: 0.94 and 0.65, k = 5 / k = 15); at every shorter grid step it did not favour the per-person HMM in both cells at once, and both ends of this grid (1 s and 30 s) were known before the check.",
+   "(At 10 s it favoured the per-person HMM in one cell only.)",
+   "At that step the own chain against the shared HMM differed between cells."
+  ],
+  "recommendation1_boundary_colC": "In unsmoothed symbols, in the comparison at an equal number of symbols from a contiguous stretch at the 1-second step, with the step's components not separated and the same number of symbols not carrying the same independent information, the median difference did not favour the per-person HMM in both cells at once.",
+  "supplement_notes": [
+   "The word changes with the position of the stretch: the two cells disagreed (first quarter) and the two cells disagreed (third quarter)."
+  ]
+ }
+}

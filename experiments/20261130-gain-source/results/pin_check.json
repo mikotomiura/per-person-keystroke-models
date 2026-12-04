@@ -1,0 +1,21 @@
+{
+ "pin_ok": true,
+ "mismatched": [],
+ "replicates_checked": 35,
+ "loaded_from": {
+  "tau/ml.py": "experiments\\20261104-timeseries-tau-extend\\scripts\\ml.py",
+  "tau/hmm2.py": "experiments\\20261104-timeseries-tau-extend\\scripts\\hmm2.py",
+  "tau/data.py": "experiments\\20261104-timeseries-tau-extend\\scripts\\data.py",
+  "tau/hmm_b.py": "experiments\\20261104-timeseries-tau-extend\\scripts\\hmm_b.py",
+  "tau/manifest.py": "experiments\\20261104-timeseries-tau-extend\\scripts\\manifest.py",
+  "sens/synth.py": "experiments\\20261110-per-person-sensitivity\\scripts\\synth.py",
+  "sens/run_synth.py": "experiments\\20261110-per-person-sensitivity\\scripts\\run_synth.py",
+  "sens/pinned.py": "experiments\\20261110-per-person-sensitivity\\scripts\\pinned.py",
+  "null/null.py": "experiments\\20261113-null-from-shared\\scripts\\null.py",
+  "null/calibration.json": "experiments\\20261113-null-from-shared\\results\\calibration.json",
+  "null/m0_fit.json": "experiments\\20261113-null-from-shared\\results\\m0_fit.json",
+  "null/summary.json": "experiments\\20261113-null-from-shared\\results\\summary.json",
+  "tau/summary.json": "experiments\\20261104-timeseries-tau-extend\\results\\summary.json",
+  "gs/pins.json": "experiments\\20261130-gain-source\\scripts\\pins.json"
+ }
+}

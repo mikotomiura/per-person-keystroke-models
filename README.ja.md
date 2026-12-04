@@ -13,13 +13,13 @@
   <img alt="Python 3.11 と 3.14" src="https://img.shields.io/badge/python-3.11%20%7C%203.14-4b8bbe">
   <img alt="NumPy 2.4 と 2.5" src="https://img.shields.io/badge/numpy-2.4%20%7C%202.5-4d77cf">
   <img alt="データ: 公開データ・再配布しない" src="https://img.shields.io/badge/data-public%2C%20not%20redistributed-5c5c5c">
-  <a href="https://doi.org/10.5281/zenodo.24395569"><img alt="DOI 10.5281/zenodo.24395569" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24395569-1682d4"></a>
+  <a href="https://doi.org/10.5281/zenodo.24817852"><img alt="DOI 10.5281/zenodo.24817852" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24817852-1682d4"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> | <b>日本語</b></p>
 
 この repo は、原稿 *Per-person sequence models of keystroke behaviour: what remains of the gain against stronger
-comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 つの解析と後の 12 の確かめの当てはめと評価のコード、
+comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 つの解析と後の 15 の確かめの当てはめと評価のコード、
 計算の前にコミットした条件、集計と合成の値、原稿と補足（Online Resource 1）の LaTeX を収めています。
 
 ## 1 枚の図で見る結果
@@ -86,6 +86,9 @@ comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 �
 | 確かめ 7・8: 平均で選ぶ・休止の割合（S6） | `20261111-objective-and-pause` | `obj.py` |
 | 確かめ 9・10・12: 書き手の二分・平滑の確かめ・先頭の記号を除く（S9・S4） | `20261112-selection-split-and-smoothing` | `ab.py`, `compute.py`, `sym.py`, `ctrl.py`, `r7.py` |
 | 確かめ 11: 第 2 の帰無（S10） | `20261113-null-from-shared` | `fit_m0.py`, `null.py` |
+| 確かめ 13: 1 状態の遷移の表での識別、最初の版と第 2 の版（S14） | `20261122-per-person-weight-eye`, `20261126-per-person-weight-eye-v2` | `eye.py`, `gen.py`, `run_eye.py`, `realdata.py` |
+| 確かめ 14: 平滑なしの記号での歩みの比べ（S15） | `20261127-window-overlap-dose` | `load_dose.py`, `drive.py`, `analyze.py`, `readings.py` |
+| 確かめ 15: 頻度の傾けと合成の書き手（S16） | `20261130-gain-source` | `fcore.py`, `rd.py`, `score.py`, `analyze.py` |
 | CS1 の取り置きの抽選と変換 | `20261104-cs1-landscape` | `make_holdout_cs1.py`, `build_cs1.py` |
 | CoAuthor の変換と取り置きの抽選（上流） | `20261031-*`・`20261101-*`・`20261102-*`（スクリプトだけ） | `convert.py`, `add_feat.py`, `build_coauthor.py`, `make_holdout.py` |
 
@@ -98,7 +101,7 @@ comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 �
 ## 中身の地図
 
 ```
-experiments/          上の表の 18 の実験（コード・条件・notes・集計の結果）
+experiments/          上の表の 22 の実験（コード・条件・notes・集計の結果）
 kit/symbols/          記号化の kit: 読み込み・記号器・定数・自己検査・適合検査、
                       CoAuthor の全セッションと CS1 2021 の全課題の記号の SHA-256
 paper/                原稿と Online Resource 1 の LaTeX、図の値（paper/BUILD.md）
@@ -122,8 +125,9 @@ bash tools/verify.sh "$DATA_DIR"     # 公開データを下の配置で置い�
 2. **SHA-256 の記録**（`tools/check_pins.py`）: 他の実験のコードを使う実験は `pinned*.py` を通して読み込み、
    読み込むファイルが条件で固定した値と違えば止まります。8 本すべてが読み込めること。`results/provenance*.json`
    に記録したファイルのうち公開物にあるものは、記録の SHA-256 を持つこと（そのまま、または Windows で回した分は
-   改行を CRLF にして）。例外は名指しの 1 件で、`sens_report.py` は最初の実行の後に、足した 6 本の複製を読むよう
-   書き足しました。陽性対照は 1 バイト変えて失敗を見ます。
+   改行を CRLF にして）。例外は名指しの 3 件で、どれも実行の後に書き足したものです: `sens_report.py` は足した 6 本の
+   複製を読むよう書き足し、S14 の最初の版の `d9.py` は docstring を直し、S15 の条件は原稿の中の置き場だけを変える
+   第 8 版にしました（記録した逸脱）。陽性対照は 1 バイト変えて失敗を見ます。
 3. **README の図**（`tools/readme_media.py --check`）: 上の図が原稿の図の値と同じこと。
 4. **公開の検査**（`tools/check_release.py`）と陽性対照: 生データ・書き手の ID・パネルの人数（9 人）以上の大きさの
    入れ物（名指しした合成の場所を除く）・秘密・手元のパスが、ファイルにもコミットの情報にも無いこと。形を見る
@@ -165,18 +169,23 @@ replay の道具 `gse-replay`（SHA-256 `26cae610…33bb3`）を呼びます。�
 
 - **データと、実在の書き手ごとの値。** 公開データとこのコードから誰でも計算し直せるので、公開は集計と合成の値に
   絞りました。感度の確かめと帰無の合成の書き手は、書き手ごとに残しています（`results/replicates/`）。コードが
-  作った書き手です。集計には、原稿と同じく、休止の割合のような書き手の範囲も含みます。
+  作った書き手です。集計には、原稿と同じく、休止の割合のような書き手の範囲も含みます。S14 では、
+  `20261126-per-person-weight-eye-v2/results/realdata/` のうち書き手ごとの値を持つ実データの 4 ファイル
+  （`main.json`・`main_before_fix.json`・`pre.json`・`pre_before_fix.json`）を外しました。`realdata.py` で計算し直せます。
 - **取り置いた書き手の一覧。** スクリプトが `SEED` の種でデータから引き直します（`make_holdout.py`・
   `make_holdout_cs1.py`）。
 - **開発の repo の残り。** 実験は非公開の repo から写しました。記録の中のコミットの id はその repo を指し、著者の
   照合のために残しています。`gse-commits.tsv` は、ファイルごとにそこへ最初と最後にコミットした時刻を示すので、
   条件と結果がいつコミットされたかを比べられます。
-- **開発の写しと違うファイルは 1 つだけ:** `paper/supplement.tex` で、頭のコメントを 2 行短くし、空の頭の行を
-  残しました。他のファイルはすべて `gse-source.tsv` のコミットとバイト単位で同じです。
+- **開発の写しと違うファイル:** `paper/supplement.tex` で、頭のコメントを 2 行短くし、空の頭の行を残しました。
+  S14 の自己検査と変異の記録（2 つの weight-eye の `results/v1/` と `results/hpz2/v1/`・30 ファイル）で、使った
+  計算機の絶対パスの頭を `<checkout>` か `<DATA_DIR>` に置き換えました。`20261122-per-person-weight-eye/conditions.md`
+  で、原稿の扱いを書いた 2 か所を角括弧の注に置き換えました（その provenance の `conditions` に記録した SHA-256 は
+  元の版のものです）。他のファイルはすべて `gse-source.tsv` のコミットとバイト単位で同じです。
 
 ## 引用と許諾
 
-この公開物（doi:[10.5281/zenodo.24395569](https://doi.org/10.5281/zenodo.24395569)・`CITATION.cff`）と原稿を
+この公開物（doi:[10.5281/zenodo.24817852](https://doi.org/10.5281/zenodo.24817852)・`CITATION.cff`）と原稿を
 引用してください。コード（`tools/`・`kit/symbols/` の Python・`experiments/` の下のスクリプト）は MIT と
 Apache-2.0 のどちらかを選べます。記録・結果・図・文書は CC BY 4.0（`LICENSE-docs`）です。データはそれぞれの
 条件に従います: CoAuthor（Lee, Liang and Yang, CHI 2022）、CS1 の打鍵データ（Edwards, Hart and Shrestha,

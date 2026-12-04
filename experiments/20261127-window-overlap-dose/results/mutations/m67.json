@@ -1,0 +1,14 @@
+{
+ "run_id": "synth-20261130T125718-60",
+ "mutate": [
+  "m67"
+ ],
+ "P-FIRST": {
+  "passed": false,
+  "scorers": 3,
+  "mismatched": 3,
+  "seconds": 0.1451115608215332
+ },
+ "seconds": 0.1451115608215332,
+ "all_passed": false
+}

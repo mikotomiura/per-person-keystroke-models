@@ -348,3 +348,96 @@ Rules fixed beforehand.
 Gates. Code hashes, plan equality, the shape and normalisation of m0 (K = 3, row sums 1 within 1e-9), that the passed m0 is used, sparse-row draws, b hand-checked, selection cases, the real remainder values, reading cases, smoke run; mutations n1-n8. Addendum (before the main run): further hash and write-safety checks.
 
 Status. One synthetic design with no writer heterogeneity in the null; not an estimate of real writers' differences.
+
+---
+
+## experiments/20261122-per-person-weight-eye/conditions.md
+
+First commit: 2026-11-22T13:35:37Z.
+
+Purpose. The manuscript looked for per-writer differences through predictive scores (own table minus shared table). On synthetic data only, this document asks how far a count in the parameter space of one-state 26 x 26 transition tables ("the eye", 目) picks up planted differences: is a writer's training units (A) closer to the same writer's evaluation units (B) than other writers' A, with the manuscript's split and amounts of data? Real data are not read at this stage.
+
+Rules fixed beforehand.
+- Tables: adjacent-symbol transitions are counted per sequence. The shared table S is built once per replicate from all writers' units (panel B excluded) with 0.5 added. A writer's table is (N + m S) / (row sum + m), m = 26, not tuned. Gapped cells put g units between A and B (CoAuthor k = 5, g = 5, 10; CS1 k = 1, g = 1, 4).
+- Measures: E1 cross-likelihood, E2 weighted correlation of log deviations from S, E3 row-wise Jensen-Shannon divergence. AUC_v is the share of other writers w with s(w to v) < s(v to v) (ties 0.5); the panel quantity T is its mean, compared in integers.
+- Null: B labels are permuted 2,000 times; p = (1 + #{W_sigma >= W}) / 2,001; a replicate is "detected" at p <= 0.05. SEED 2026112201 keys the permutations and the strands added here.
+- Strands: two nulls (the earlier sensitivity generator, and the one built from shared data in `20261113-null-from-shared`); dose 1e-3 to 3e-2; distribution (3e-2 in 5 of 17 panel writers); structure (true K = 5); and strands added here (wobble, drift with rho = 0, 0.5, 0.9, amount per writer, stacked no difference). No-difference strands have 1,000 replicates, other stages 500, in a selection set and a separate report set of seeds.
+- Selection (D5), selection set, CoAuthor k = 5: a measure is admitted only with at most 68 detected of 1,000 in each of 7 no-difference strands; dropped if its power at 3e-2 under the second null is below 0.8; the rest keep only measures within 0.03 of the best, stage by stage (first-null 3e-3, 1e-2, distribution), then E1 > E2 > E3.
+- Cell gates (D6), report set: for the chosen measure, and separately for E1, 55 gates, each at most 73 detected of 1,000 under no difference. A red gate for the chosen measure stops the run before real data; a red E1 gate only keeps E1 off real data. A gapped cell detecting above 0.069 under drift (rho = 0.5 or 0.9) is read only as "does not separate stable difference from drift".
+- Reporting: power and false positives with Monte Carlo SEs; a writer-level rule on the gain G_v; a table beside the manuscript's rates; for each of 12 stages where the manuscript's rate was below 0.8, one fixed sentence ("picked up" at 0.8 + 2 SE or more, "did not" below 0.8 - 2 SE, else "borderline").
+- Not meant: a limit of the eye in general; an estimate of real individual differences. Differences are planted only in transition rows, and the generator is expected to favour a one-state table.
+
+Gates. Checks V1 (P-HASH, P-HAND, P-UNIF, P-NULL, P-STAT, P-XMACH, P-POS) and mutations w1 to w6 that must turn named checks red, before the main computation; then the cell gates. The chance that a correct implementation stops by accident is put at about 13%, revised to about 20% by addendum 1.
+
+Status. Committed before the code and the results. Addendum 1 (before code, 2026-11-23) fills items left open. Addendum 2 (before the main computation, 2026-11-23) adds checks of AUC_v, rank-1 and G_v against an independent naive implementation. Addendum 3 (2026-11-25), written before the synthetic main results existed, fixes that the real-data result enters the manuscript only if all 55 gates pass and at least one of the 12 readings is "picked up"; otherwise only a one-sentence limitation and one supplementary section. It replaces the opening statement that the work is not added to the manuscript. The real-data reading criteria (D7) are left to an addendum written after the synthetic results and before the real data.
+
+---
+
+## experiments/20261126-per-person-weight-eye-v2/conditions.md
+
+First commit: 2026-11-25T16:02:54Z.
+
+Purpose. A second version of the "eye" (目): in a one-state 26 x 26 transition table, are a writer's training units (A) closer to the same writer's evaluation units (B) than other writers' A? The first version (`experiments/20261122-per-person-weight-eye/`) stopped at its gates: two gates of its chosen measure (E3) were red because writers differ in amount of record, which sharpened both A and B tables and broke the label-swap null. This is the first version's "changed-definition version": exploratory, not used for a confirmatory claim, with all first-version failures reported. It was designed after seeing the first version's results and two synthetic-only explorations; neither real dataset (CoAuthor, CS1) had been read in any version.
+
+Rules fixed beforehand (changes only; all else as in the first version and its addenda 1-2).
+- Equalising the amount. In each cell, each panel writer's A transition counts (and B counts, separately) are thinned without replacement (multivariate hypergeometric) to the smallest writer total in the panel. S and the row occupancy pi are not thinned. Equalised tables are used for all measures, the swap null and the writer-level gain; unequalised tables are not computed. Thinning has its own random stream.
+- Seeds. New ranges (selection set from 10000, report set from 12000; controls and D9 moved too). Strands, stages, counts and cells are unchanged.
+- New deterministic control P-EQ (red means an implementation error): after thinning, totals equal the minimum, no count exceeds its original, the smallest writer is unchanged, a larger writer changes, own tables follow the formula (within 1e-12), the same key gives the same thinning, S and pi are unchanged. Mutation w7 (no thinning) must turn P-EQ red.
+- Use in the manuscript (replacing the first version's addendum 3). Real-data results enter the supplement, as a pre-committed exploratory analysis, only if all 55 gates of the chosen measure pass and at least one of the 12 synthetic-stage readings is "picked up"; the text must say that the first version stopped at its gates and that this version was made after its results. Otherwise the first version's limitation sentence and supplementary section only add that this version also stopped (or did not pick up).
+- Stated limit. Thinning discards data of writers with more records. With amounts spread 0.2-5 times in synthetic CS1, power dropped, so equal-amount CS1 power overestimates real CS1 power.
+
+Gates. As in the first version (55 gates on no-difference runs; run order unchanged). Real-data reading rules are deferred to an addendum written after this version's synthetic results and before real data.
+
+Addendum 1 (2026-11-27). It states that it was written after this version's synthetic report-set results were seen and before real data were read in any version; its freezing commit, shown by hash and the host's push record, is the freeze before reading. The chosen measure is E1 (cross-likelihood), whose 55 gates passed; E2 and E3 are not computed on real data. Contents:
+- Data and cells: the 15-session CoAuthor panel (17 writers) and the five-assignment CS1 panel (23 writers); the 30% held-out writers are neither read nor put into S or pi. Nine cells: CoAuthor k = 1, 5, 15 and k = 5 with g = 5, 10; CS1 k = 1, 5 and k = 1 with g = 1, 4.
+- Verdict per cell: "picked up" (p <= 0.05 at the first thinning draw), "not picked up", or "could not be computed", each with fixed wording; uncorrected p, no sentence that writers "differ". A frequency-only baseline, 20 further thinning draws and Holm-corrected p are descriptive only. Because all four gapped E1 cells exceeded the drift criterion, no cell separates stable difference from drift.
+- A contrast with the manuscript's results on the same records, worded so that neither refutes or supports the other.
+- Writer level: the synthetic threshold c (negative in all nine cells) is used unchanged, and the verdict is renamed "G_v exceeded c"; cells whose thinned totals lie outside the synthetic range are flagged.
+- For CS1, synthetic detection fractions at amounts matched to the real spread are listed; non-detection does not bound the size of a real difference.
+
+Status. Exploratory. The synthetic values describe this generator only, not real writers' differences.
+
+---
+
+## experiments/20261127-window-overlap-dose/conditions.md
+
+First commit: 2026-11-27T07:54:35Z (the 7th version, the frozen one, is dated 2026-11-28; later changes are listed under Status).
+
+Purpose. The manuscript guesses, unchecked, that overlapping windows make consecutive inputs dependent and that a shared model missing that dependence makes a per-person fit look good. The earlier unsmoothed check saw only the ends (u, 29/30 overlap; n, non-overlapping, about one thirtieth of the symbols), so step and number of symbols could not be told apart. Here the step is 1, 5, 10, 15 or 30 s (CoAuthor only). (a) Main question, decides the type: against the shrinkage of the gain G (per-person HMM minus shared HMM) at non-overlapping windows, how much difference remains when the number of symbols is matched by a contiguous stretch at step 1? (b) At which step does the per-person HMM change from losing to the writer's own first-order chain to beating it (border for recommendation (1); no type)? (c) The same gain with the structure fixed to the three-state AR-HMM (descriptive only).
+
+Columns. A: grid at step s (s = 1 is u; s = 30 is n). C: contiguous step-1 stretch with as many symbols as A, starting at floor((L - n_A)/2), no random draw. C': starting at one or three quarters of L - n_A. B: all s phases (descriptive only). The step's components (window overlap, prediction horizon, time covered) are not separated, and equal numbers of symbols do not carry equal independent information (C30 is about 22 rows, shorter than one 30 s window).
+
+Rules fixed beforehand.
+- Otherwise as the earlier unsmoothed experiment (seed 2026110401, structures, tau grid, EM, rows, opponents); its code is loaded unchanged, pinned by SHA-256, with only the column loader replaced.
+- Nats per symbol; medians of per-writer paired differences on the m writers with G in every A and C column (m < 12: "fewer than 12 writers with all values"). shrink_G(s) = median of G_A1 - G_As; stay_G(s) = median of G_Cs - G_As; phi(s) = stay_G(s) / shrink_G(s), only if shrink_G(s) > 0, no lower bound on the denominator.
+- Construction check first (lag-1 mutual information minus that of shuffled symbols): in A, positive at step 1, at most half of that at step 30, and non-increasing in 3 or more of 4 adjacent pairs; in C, positive and larger than A at 3 or more of 4 steps. Otherwise the type is "off" (外れ).
+- G word per cell, first match wins: m < 12; shrink_G(30) <= 0; phi(30) > 1.5; "the gap stayed" if phi(30) >= 1/2 and stay_G(s) > 0 at 3 or more of 4 steps; "shrank about as much" if |phi(30)| < 1/4; "shrank more" if phi(30) <= -1/4; otherwise no pattern. Both cells (k = 5, 15) must agree. Types: 1 = gap stayed; 2 = shrank about as much; 3 = shrank more (2 and 3 read only as "the prediction was not supported"); otherwise no type. The cut points are wording cuts, not tests.
+- The English sentences, hedging parentheticals and wording limits (no causal words, no extension to CS1 or other symbolizations, the two cells are not independent replications) are fixed in the document.
+- Border s*: the shortest grid step whose column-A median C2a (per-person HMM minus own chain) is positive in both cells, with all longer steps positive in both and no shorter step positive in both.
+
+Gates. Pinned code hashes; input checks; reproduction of the earlier u and n summaries to relative 1e-9; row-count checks; synthetic controls and mutations (m61-m83). If reproduction fails, everything is rerun on the earlier experiment's machine and the first results are not used; if it fails there too, or another gate fails, the computation stops.
+
+Status. The author had seen the known ends (steps 1 and 30, CoAuthor and CS1) before setting the steps, quantities and cut points and before restricting to CoAuthor; this is disclosed. Fixed before code and real data: the 7th version (frozen after internal review rounds 1-6) and two addenda of 2026-11-28 (decisions 10 and 11: readings of ambiguous wording, stronger control conditions, timing; steps, columns, quantities, words, types and sentences unchanged). Added after the real-data input check stopped, before any fit (decision 12, researcher's choice, a deviation): 147 row-time gaps in 139 of 875 units were exactly 2,000 ms (one missing row; about 0.025% of 588,227 rows), so gaps of 1,000 or 2,000 ms are now accepted. Added after the result was read: an 8th version (2026-11-30, a deviation) changing only where the prespecified sentences sit in the manuscript and the sentence order in the border paragraph; wording, rules, types and decision table unchanged.
+
+---
+
+## experiments/20261130-gain-source/conditions.md
+
+First commit: 2026-11-30T08:20:35Z.
+
+Purpose. The manuscript reads most of the per-person gain (CoAuthor 15-session panel, 17 writers: median of the per-person 3-state HMM, τ chosen by others, minus the shared one fitted without that writer, per symbol; 0.18814... at k = 5, 0.16493... at k = 15) as a product of the shared model being weak. This document sets it beside two other sizes. (F) The shared HMM's emissions are tilted, without refitting, so that its symbol frequencies match the writer's training frequencies shrunk toward the shared model's (τ chosen by others); φ is the median tilted gain over the median per-person gain, both against the same shared model. (S) Synthetic writers from one generator (the second null's m0): stored N (no difference) and W (stable per-writer differences); new P (per-session differences carried over about ten sessions) and I (per-session differences not carried over, unusable by a per-person fit; the control). S asks by how many times the planted size the gain for W and P exceeds that for I. Both checks are post hoc. The generator plants at most about 0.057 nats per symbol, so S does not ask whether the real gain is reached.
+
+Rules fixed beforehand.
+- Expectations are written first and not used for reading (none for F); departures go in supplement S16.
+- Not to be read as real writers' differences, a decomposition of the per-person gain, or evidence for or against the manuscript's claims. No tests.
+- Real per-writer values and shared-model parameters stay outside the repository; aggregates over fewer than 6 writers are withheld; m0 is identified by SHA-256 and its values are neither inspected nor committed.
+- F: the refitted shared model must match stored per-writer values to relative 1e-9 (P-REPRO); medians recomputed from stored per-writer values must match the stored gain to 1e-12 (P-G3). The tilt is solved by iteration (1e-10 or 10,000 steps); one unsolvable tilt stops F, and the solver is not then changed.
+- S: within a seed and planted size, W, P and I share all random streams except the per-unit redraw of the difference; with carry-over probability 1 the new code must reproduce a stored W replicate to 1e-12 (P-REPRO-W). Carry-over probability: P 0.9, I 0. Forty new replicates (P and I, planted sizes 1e-2 and 3e-2, ten seeds); five seeds if the first replicate's time times forty exceeds 24 hours.
+- Main quantity (planted size 3e-2, per k): per seed, (median over writers of the gain for W or P minus that for I) / planted size; U is the median over seeds (lower medians).
+- Words (first match) for U: at least 3, "at least three times the planted size"; 1 to under 3, "one to three times"; above 0, "less than the planted size"; otherwise "not above the non-persisting differences". For φ: "not comparable" if the median per-person gain is not positive; else bands at 1, 1/2 and 1/10, "a zero median gain" at 0, "a median loss against the shared model" below 0. Differing k give "<word> at k = 5 and <word> at k = 15".
+- Flags in S16 (one fixed sentence in the text): "most writers were given the largest shrinkage" (half or more chose τ = 10^6 or ∞); "not stable across seeds" (fewer than 8 of 10 seeds, or 4 of 5, in the median's band).
+- The manuscript edits, including gate-stop wording, are fixed in English, with limits of 400 words for the two new paragraphs, 70 for other additions.
+
+Gates. Hashes (P-PIN); stored code and replicates (P-SAME, P-NULL); carry-over and streams on a fake m0 (P-PERSIST, P-STREAM); reproduction (P-REPRO-W, P-REPRO, P-G3); tilt (P-TILT, P-TILTRUN). Mutations n1-n12 must each turn a named gate red. P-PIN stops everything; other failures stop F or S separately, and only environment or code errors may be fixed (an unsolvable real-data tilt is not). F's values stay hidden until S finishes or stops.
+
+Status. Version 6, frozen, dated 2026-11-30; it replaces versions 1-5 after five internal review rounds (major three times, then minor twice). Conditions, reading rules and manuscript sentences were committed before computation. Synthetic results hold only for this generator and procedure.

@@ -120,7 +120,7 @@ Study & Domain & Comparison & Evaluation data & Reported \\
 % ---------------------------------------------------------------------------
 \Ssec{2}{Panels and all-writer panels}
 
-Before any analysis, 30\% of the writers of each dataset were set aside at random and not read; all panels are drawn from the remaining writers. CoAuthor sessions with a single observed interval were used (43 writers; 28 with at least six sessions). CS1 assignments with at least two key presses were used (25 of 31 students with at least two assignments). A writer's units are ordered in time (CoAuthor sessions by start; CS1 assignments by first key press).
+Before any analysis, 30\% of the writers of each dataset were set aside at random and not read; all panels are drawn from the remaining writers. The evaluation is retrospective: the choice for a target writer uses other writers' units that may postdate the target's prediction point. CoAuthor sessions with a single observed interval were used (43 writers; 28 with at least six sessions). CS1 assignments with at least two key presses were used (25 of 31 students with at least two assignments). A writer's units are ordered in time (CoAuthor sessions by start; CS1 assignments by first key press).
 
 \begin{table}[htbp]
 \centering\small
@@ -164,7 +164,7 @@ both clipped to $[0,1]$. The first weights deletions, deletions followed by a pa
 
 \paragraph{Parameters.} With $K$ hidden states: an HMM has an initial distribution $\pi$, a transition matrix $\Pi$ ($K\times K$) and emissions $B$ ($K\times26$); an AR-HMM has $\pi$, $\Pi$, first-symbol emissions $H$ ($K\times26$) and transition tables $A^{(j)}$ ($26\times26$ per state). The one-step predictive probability is $\sum_j p(z_t=j\mid y_{<t})\,B_{j y_t}$ (HMM) or $\sum_j p(z_t=j\mid y_{<t})\,A^{(j)}_{y_{t-1}y_t}$ (AR-HMM; $H_{j y_1}$ for the first symbol). Free parameters: 83 and 349 (HMM, $K=3$, 10); 675, 1,353 and 2,033 (AR-HMM, $K=1$, 2, 3).
 
-\paragraph{Base smoothing and prior.} Base pseudo-counts are 1 for every entry of $\pi$ and $\Pi$ and 0.5 for every entry of $B$, $H$ and $A^{(j)}$. In the per-person fit the prior count of entry $r$ is $c_r=\text{base}_r+\tau\bar S_r$, where $\bar S$ is the expected counts of the last E step of the shared model fitted without the writer, divided by the number of symbols (each parameter group sums to 1). The M step sets $\theta_r\propto$ expected count$_r+c_r$, and EM maximizes the log-likelihood plus $\sum_r c_r\log\theta_r$. The multiplier $\alpha$ of S9 scales the base pseudo-counts.
+\paragraph{Base smoothing and prior.} Base pseudo-counts are 1 for every entry of $\pi$ and $\Pi$ and 0.5 for every entry of $B$, $H$ and $A^{(j)}$. In the per-person fit the prior count of entry $r$ is $c_r=\text{base}_r+\tau\bar S_r$, where $\bar S$ is the expected counts of the last E step of the shared model fitted without the writer, divided by the number of symbols (since each symbol enters either $\pi$ or the transitions, and one emission, the entries of $\pi$ and $\Pi$ together sum to 1, and so do those of the emissions). The M step sets $\theta_r\propto$ expected count$_r+c_r$, and EM maximizes the log-likelihood plus $\sum_r c_r\log\theta_r$. The multiplier $\alpha$ of S9 scales the base pseudo-counts.
 
 \paragraph{Fitting.} Sequences are cut into chunks of 900 symbols for fitting (the state distribution restarts from $\pi$ at a cut; the AR-HMM keeps the true previous symbol); scoring is not chunked. The shared model of each structure is fitted to all writers' non-held-out units from ten starting points (Dirichlet(1) draws; for the AR-HMM, pooled first-symbol frequencies and a perturbed pooled chain) and the best objective is kept; the shared model without a target writer is refitted from that solution. Each per-person fit runs from two starting points, the shared model without the writer and either a random start ($\tau=0$) or the writer's unshrunk fit ($\tau>0$), and keeps the higher MAP objective on the training symbols. EM stops when the objective per symbol changes by less than $10^{-7}$ or after 500 iterations; non-convergence occurred only at $\tau=0$, and no decrease of the objective above $10^{-9}$ per symbol occurred. Changing the smoothing may move EM to a different local optimum; this was not separated from the effect of refitting. The shared model refitted without a target writer starts from a solution that used that writer's training units, which may steer the optimum it reaches.
 
@@ -301,7 +301,7 @@ For every analysis and check, the conditions (rows, grids, readings, and how eac
 \item the extended grid of $\tau$ and the joint choice;
 \item the prior mode and the smoothing effect.
 \end{enumerate}
-The twelve later checks, counted as listed:
+The fifteen later checks, counted as listed:
 \begin{enumerate}
 \item unsmoothed and non-overlapping symbolizations with pseudo-residuals (S13);
 \item structure compensation (S12);
@@ -314,9 +314,12 @@ The twelve later checks, counted as listed:
 \item the writer split (S9);
 \item the smoothing checks: the base smoothing and the own chain's added value chosen on other writers, the shared-only refit, the symmetric refit and its controls, including the data swap (S9);
 \item the second null (S10);
-\item the score without first symbols (S4).
+\item the score without first symbols (S4);
+\item identification in one-state transition tables (exploratory; its reading committed before the data were read; S14).
+\item the comparison of steps in unsmoothed symbols (its conditions, readings and main-text sentences committed before the code and the data, after the ends were known; S15).
+\item Sizes of the same-structure gain: a frequency tilt and synthetic writers, two checks counted as one later check (S16).
 \end{enumerate}
-Six changes were made after seeing results: (a) the extension of the $\tau$ grid, after the second analysis chose the top of its grid; (b) the change of structure families in the third analysis; both bear on the main result. (c) The symmetric refit was added, and read as the comparison bearing on a designer's decision, after the shared-only refit had made the remainder vanish; (d) its controls, with the report of the chosen $\tau$, were added after seeing the symmetric refit; (e) the second null was added after reviewing how the first null behaved; (f) the score without first symbols was added last. Changes (c) to (f) are marked post hoc in the paper; the controls and the score without first symbols report $k=5$ and 15, the points fixed in their conditions. Readings were committed before computation also for these additions.
+Seven changes were made after seeing results: (a) the extension of the $\tau$ grid, after the second analysis chose the top of its grid; (b) the change of structure families in the third analysis; both bear on the main result. (c) The symmetric refit was added, and read as the comparison bearing on a designer's decision, after the shared-only refit had made the remainder vanish; (d) its controls, with the report of the chosen $\tau$, were added after seeing the symmetric refit; (e) the second null was added after reviewing how the first null behaved; (f) the score without first symbols was added last. (g) The checks of S16 were added after a review of the revised manuscript. Changes (c) to (g) are marked post hoc in the paper; the controls and the score without first symbols report $k=5$ and 15, the points fixed in their conditions. Readings were committed before computation also for these additions.
 
 % ---------------------------------------------------------------------------
 \Ssec{9}{Checks of the choice and of the smoothing}
@@ -343,7 +346,7 @@ The median difference between choosing on the other half and on the reported hal
 
 \paragraph{Shared-only refit} (15-session panel; only the shared model is refitted, as the $\tau=\infty$ candidate and as the comparison). Remainder (share): 0 (0.00) at $k=1$, 2, 3; 0 (0.12) at $k=5$ and 8; \e{-1.05}{-3} (0.29) at $k=12$, where all writers were given $\tau=10^6$; 0 (0.18) at $k=15$. The shared model itself was chosen for 16 or 17 writers at $k\le3$ and for 8 or 9 at $k=5$, 8 and 15.
 
-\paragraph{Symmetric refit} (post hoc; 15-session panel; \arthree{}; $\alpha=0.03$ on both sides; $\bar S$ and the prior mode from the refitted shared model). The weight is $N/(N+\tau)$ at the median number of training symbols, a conversion, not an estimate of what the data are worth.
+\paragraph{Symmetric refit} (post hoc; 15-session panel; \arthree{}; $\alpha=0.03$ on both sides; $\bar S$ and the prior mode from the refitted shared model). The weight is $N/(N+\tau)$ at the median number of training symbols, a conversion, not an estimate of what the data are worth. The refit is conditional on an $\alpha$ chosen for the shared model, and the same prior counts weigh differently against a writer's few symbols and the other writers' many.
 \begin{center}\small
 \begin{tabular}{rllll}
 \toprule
@@ -563,6 +566,181 @@ $n$ & CS1, $k=5$ & 0.319 / 0.311 & $-0.013$ / $-0.033$ & $-0.007$ / $-0.024$ \\
 \end{tabular}}
 \end{center}
 The per-person \hmmthree{} is similar to the shared one (0.24 to 0.63). Over lags 1 to 10, $|r|$ stays at or below 0.017 for the shared \arthree{} and the joint choice and at or below 0.029 for the own chain, whereas the shared \hmmthree{} still has 0.11 to 0.52 at lag 10.
+
+% ---------------------------------------------------------------------------
+\Ssec{14}{Identification in one-state transition tables (exploratory)}
+
+\paragraph{Question and status.} Among the writers of a panel, are a writer's training units closer to the writer's own held-out units than other writers' training units are, in a space of transition counts? This is a question of ranking, not of predictive gain. The check is exploratory and is not used for confirmatory claims. A first version, without the equalization below, stopped at its synthetic false-positive gates: writers' records differ in length, so the amount of data sharpened both of a writer's tables and the label-permutation null failed. The version reported here was designed after seeing that result. Its synthetic calibration and the reading rules for the real data (the cells, the wording of each reading, and the ranges of amounts below) were committed before either dataset was read by this check.
+
+\paragraph{Tables and closeness.} The panels, the units and the split are those of S2: for writer $v$, $B$ is the $H$ held-out units and $A$ the $k$ units before them, or before a gap of $g$ units. Transitions between consecutive symbols within a sequence are counted into $26\times26$ tables $N^A_v$ and $N^B_v$. Each writer's $A$ counts are thinned without replacement (multivariate hypergeometric) to the smallest total over the panel, and likewise the $B$ counts. The shared table $S$ is the row-normalized sum of the counts of the non-held-out units of all writers that pass the data loading, with 0.5 added to every entry; it is not thinned. A writer's table is $p^A_w=(N^A_w+26S)/(\text{row sum}+26)$. The closeness $s(w\to v)$ is the mean of $\log p^A_w$ over the transitions of $v$'s $B$. For each $v$, $\mathrm{AUC}_v$ is the share of the other writers $w$ with $s(w\to v)<s(v\to v)$ (ties count one half), and $T$ is the mean of $\mathrm{AUC}_v$ over the panel. The $p$-value permutes the $B$ labels 2,000 times, $p=(1+\#\{T_\sigma\ge T\})/2{,}001$, so its smallest value is 0.0005. The reading uses one thinning draw ($r=0$); twenty further draws with the same permutations are reported but do not change it. A frequency baseline collapses the rows: $A$'s symbol frequencies (smoothed the same way towards the shared frequencies) score $B$'s symbols; it is descriptive and has no gate.
+
+\paragraph{Choice and calibration.} Three closeness measures (this cross-likelihood, a weighted correlation of deviations from $S$, and a row-wise Jensen--Shannon divergence) were compared on synthetic writers with the panel's numbers of writers and units, generated from the two nulls of S10 and from further strands (a changed structure, unit-to-unit wobble, drift between units, and differences in the amount of data per writer). The cross-likelihood was chosen by an order of criteria fixed beforehand. For it all 55 false-positive gates passed: in each no-difference strand and cell, 36 to 62 of 1,000 replications had $p\le0.05$ (gate 73). The rate of $p\le0.05$ for planted differences of \e{1}{-3}, \e{3}{-3}, \e{1}{-2} and \e{3}{-2} at $k=5$ in CoAuthor was 0.124, 0.462, 0.998 and 1.0 under the first null and 0.844, 0.998, 1.0 and 1.0 under the second (500 replications each). Synthetic drift between units ($\rho=0.9$) was detected in all four gap cells, so no cell separates stable differences from closeness in time.
+
+\paragraph{Results.} No cell failed to compute. Nine cells, unadjusted $p$ (Holm-adjusted $p$ alongside, descriptive):
+\begin{center}\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrl}
+\toprule
+Cell & $n_A$ & $n_B$ & $T$ & $p$ & Holm & redraws $p\le0.05$ & baseline $T$ & baseline $p$ & amounts \\
+\midrule
+CoAuthor, $k=1$ & 552 & 2,811 & 0.912 & 0.0005 & 0.004 & 20/20 & 0.941 & 0.0005 & in range \\
+CoAuthor, $k=5$ & 2,833 & 2,811 & 0.982 & 0.0005 & 0.004 & 20/20 & 0.982 & 0.0005 & in range \\
+CoAuthor, $k=15$ & 8,443 & 2,811 & 0.996 & 0.0005 & 0.004 & 20/20 & 0.989 & 0.0005 & in range \\
+CoAuthor, $k=5$, $g=5$ & 2,835 & 2,811 & 0.963 & 0.0005 & 0.004 & 20/20 & 0.960 & 0.0005 & in range \\
+CoAuthor, $k=5$, $g=10$ & 2,775 & 2,811 & 0.960 & 0.0005 & 0.004 & 20/20 & 0.941 & 0.0005 & in range \\
+CS1, $k=1$ & 305 & 48 & 0.664 & 0.0045 & 0.018 & 6/20 & 0.654 & 0.0025 & below \\
+CS1, $k=5$ & 36,404 & 48 & 0.615 & 0.029 & 0.087 & 15/20 & 0.759 & 0.0005 & below \\
+CS1, $k=1$, $g=1$ & 2 & 48 & 0.489 & 0.584 & 1.000 & 0/20 & 0.528 & 0.312 & below \\
+CS1, $k=1$, $g=4$ & 5,587 & 48 & 0.488 & 0.589 & 1.000 & 12/20 & 0.662 & 0.0015 & below \\
+\bottomrule
+\end{tabular}}
+\end{center}
+$n_A$ and $n_B$ are the totals after thinning. ``Amounts'' compares them with the range of the synthetic no-difference strands of the first null. In CS1 one writer's held-out assignment has 48 transitions, so every $B$ is thinned to 48, and at $k=1$, $g=1$ every $A$ to 2. If the nine cells were independent, the chance that at least one had $p\le0.05$ by chance would be about 0.37 (0.45 at most under any dependence). Per-writer $\mathrm{AUC}_v$ (median [minimum]): CoAuthor 0.938 [0.625], 1.0 [0.812], 1.0 [0.938], 1.0 [0.875] and 1.0 [0.875] in the order of the table; CS1 0.727 [0.045], 0.591 [0.091], 0.5 [0] and 0.409 [0]. Rank-1 rates are 0.41, 0.82, 0.94, 0.59 and 0.59 in CoAuthor and 0.13, 0.26, 0.04 and 0.04 in CS1; they are rates in a closed set of 16 or 22 other writers and are not comparable with equal error rates or identification rates from the keystroke-matching literature.
+
+\paragraph{Readings} (in the wording committed before the data were read).
+\begin{itemize}
+\item Each CoAuthor cell ($k=1$, 5 and 15 without a gap; $k=5$ with $g=5$ and with $g=10$): on the panel average, a writer's $A$ ranked closer to the writer's own $B$ than other writers' $A$ did ($p=0.0005$, the smallest value, in each cell; exploratory; no correction over the nine cells; one thinning draw, with $p\le0.05$ in 20 of 20 redraws). These cells do not separate stable differences from closeness in time (drift). The mean can be set by a few writers, so the per-writer distribution is given above and which writers were close is not read. Over $g=0$, 5 and 10 at $k=5$ the check detected at every $g$; the synthetic rates at these three gaps were 0.462, 0.480 and 0.450 for \e{3}{-3} and 0.610, 0.064 and 0.040 for drift with $\rho=0.5$.
+\item CS1, $k=1$ and $k=5$ without a gap: on the panel average, a writer's $A$ ranked closer to the writer's own $B$ than other writers' $A$ did ($p=0.0045$ and 0.029; one thinning draw, with $p\le0.05$ in 6 and 15 of 20 redraws; at $k=1$ more than half of the redraws had $p>0.05$). CS1, $k=1$ with $g=1$ and $g=4$: that a writer's $A$ ranked closer to the writer's own $B$ could not be said ($p=0.584$ and 0.589; 0 and 12 of 20 redraws); the non-detection does not bound the size of a real difference. All four CS1 cells lie below the synthetic range of amounts. With amounts spread over writers as in the real CS1 (0.2 to 5 times), the synthetic rates were 41 to 54 per 1,000 without a difference, 0.12 to 0.13 ($k=1$) and 0.23 ($k=5$) at \e{1}{-3}, 0.54 to 0.58 and 0.91 at \e{3}{-3}, and 1.0 from \e{1}{-2}; the real ratios of the smallest to the median amount (0.005 for $B$) lie below that construction's range as well. None of these rates is the detection rate in the real data.
+\item Relation to the main analyses. In the same CoAuthor records at $k=1$, 5 and 15, in the space of one-state transition tables, a writer's $A$ ranked closer to the writer's own $B$ on the panel average; the main analyses concluded on the same records that the remainder of the strong comparison does not show stable per-person differences. In CS1 at $k=5$ the same held, and the main analyses chose the shared model itself for every writer. Neither result is used to deny or support the other: one is a ranking and the other a predictive gain; the rules differ ($p\le0.05$ here, against the main protocol's rule with 0 false alarms in 10 synthetic replications without a difference, an upper bound of about 0.31, in S10); the tables have one state, unlike the models of the main analyses; and both use the overlapping-window symbols, for which the direction of the gain reversed with non-overlapping windows (S13). The synthetic generator is expected to favour a measure that counts transitions. Identification from keystroke timing survives coarse timestamps \citep{Dehling2024}, so a non-detection is not read as a consequence of the coarse symbols alone, and label-permutation nulls are sensitive to clustering of people \citep{Wang2021}, for which no synthetic strand was run. The result does not change how the per-person weight is chosen.
+\item ``Own'' includes everything constant within a writer: device, keyboard and setting, the way of working (the share and runs of pause seconds; the pause share ranges from 0.082 to 0.900 over CS1 writers, S6) and the combination of topics or assignments in $A$ and $B$. It is not read as a person-specific typing difference. The frequency baseline reflects marginal differences such as the pause share; no statement is made about the difference between it and the cross-likelihood.
+\item Writer level, descriptive. The number of writers whose gain of $p^A_v$ over $S$ on $B$ exceeds the synthetic 95\% point $c$ (one per cell, all negative): CoAuthor 14, 16, 17, 14 and 15 of 17 ($c=-0.0065$ to $-0.0005$), with a largest per-writer false-alarm rate of 0.050 in the synthetic no-difference strands; CS1, outside the range of amounts, 23, 15, 23 and 20 of 23. Exceeding a negative $c$ does not mean that the writer's table predicted $B$ better than $S$, and the counts are not read as signs of writer differences.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\Ssec{15}{Comparison of steps in unsmoothed symbols}
+
+\paragraph{Question and design.} The step between consecutive symbols changes window overlap, prediction horizon and the time covered by the same number of symbols at once; this check does not separate them. From the unsmoothed symbols $u$ of S13 (15-session panel, $k=5$ and 15, the same 17 writers and evaluation as there) it builds, for steps $s\in\{1,5,10,15,30\}$\,s, a coarser grid (column A: the symbols at $t_0+s\cdot j$), a contiguous stretch at the 1-second step with the same number of symbols in the middle of the session (column C), the same stretch in the first or third quarter (C$'$1, C$'$3), and $s$ phase-shifted coarser grids pooled (column B, about the number of symbols of the 1-second step; descriptive only). Per writer: $G$, per-person minus shared \hmmthree{} ($\tau$ chosen on others); $\mathrm{shrink}_G(s)$, the median over writers of $G_{A1}-G_{As}$; $\mathrm{stay}_G(s)$, the median of $G_{Cs}-G_{As}$; $\varphi(s)=\mathrm{stay}_G(s)/\mathrm{shrink}_G(s)$, a ratio of medians, not a share. The conditions, the cut points ($\tfrac12$, $\tfrac14$, 1.5, three of four steps, 12 of 17 writers), the type table and the English sentences of the main text were committed before the code and the data (repository branch \texttt{exp/gse-per-person-window-overlap}, commit 298d56e7), after the ends $s=1$ and 30 were known from S13. Before computing, the construction check had to pass: the lag-1 mutual information minus that of within-sequence shuffles ($M-M_{\mathrm{shuf}}$, Miller--Madow) falls from the 1-second to the 30-second step in column A, and is positive and above column A in column C at three of four steps. The reading rules were not checked on synthetic data; positive controls and 21 mutants of the code were.
+
+\paragraph{Result.} The construction check passed; $D_s$ (shared \arone{} minus shared \hmmthree{}) and the residual autocorrelation $\rho_h$ of the shared \hmmthree{} were higher in column C than in column A at all four steps, as expected from the construction. Word in both cells: the gap shrank about as much at an equal number of symbols (type 2).
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{$k=5$} & \multicolumn{3}{c}{$k=15$} \\
+Step & shrink$_G$ & stay$_G$ & $\varphi$ & shrink$_G$ & stay$_G$ & $\varphi$ \\
+\midrule
+5\,s & 0.094 & $-$0.003 & $-$0.03 & 0.043 & 0.032 & 0.74 \\
+10\,s & 0.109 & $-$0.066 & $-$0.60 & 0.035 & $-$0.011 & $-$0.30 \\
+15\,s & 0.139 & $-$0.020 & $-$0.15 & 0.006 & $-$0.040 & $-$6.70 \\
+30\,s & 0.173 & $-$0.008 & $-$0.05 & 0.111 & $-$0.005 & $-$0.05 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Leave-one-writer-out: the same word in 17 of 17 ($k=5$) and 8 of 17 ($k=15$) medians, below the cut point of 12 at $k=15$; the scores were not refitted. Bootstrap interval of $\mathrm{stay}_G(30)$ (2,000 resamples of writers): [$-$0.052, 0.063] and [$-$0.152, 0.189]. The word is the same without the first symbol of each sequence and with $\tau$ fixed at $10^4$. The word changes with the position of the stretch: the two cells disagreed (first quarter) and the two cells disagreed (third quarter). At $k=15$ the denominator $\mathrm{shrink}_G(15)=0.006$ is small and $\varphi(15)$ is unstable; no lower bound on the denominator was set.
+
+\paragraph{Construction quantities} (medians; $k$ does not enter):
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Column & $M-M_{\mathrm{shuf}}$ & $D_s$ & $\rho_h$ $x$ & $\rho_h$ $y$ & constant sequences & entropy (nats) \\
+\midrule
+1\,s & 1.191 & 0.717 & 0.315 & 0.525 & 0.000 & 1.785 \\
+coarser, 5\,s & 0.525 & 0.356 & 0.221 & 0.356 & 0.000 & 1.765 \\
+coarser, 10\,s & 0.274 & 0.178 & 0.115 & 0.166 & 0.000 & 1.764 \\
+coarser, 15\,s & 0.113 & 0.111 & 0.169 & 0.095 & 0.000 & 1.758 \\
+coarser, 30\,s & 0.041 & $-$0.038 & 0.037 & 0.012 & 0.000 & 1.725 \\
+stretch, 5\,s & 1.125 & 0.691 & 0.294 & 0.505 & 0.000 & 1.693 \\
+stretch, 10\,s & 0.884 & 0.722 & 0.255 & 0.503 & 0.000 & 1.583 \\
+stretch, 15\,s & 0.814 & 0.684 & 0.350 & 0.464 & 0.035 & 1.560 \\
+stretch, 30\,s & 0.534 & 0.641 & 0.522 & 0.203 & 0.165 & 1.233 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The contiguous stretch at the 30-second step lasts 21\,s in the median, shorter than one window. Only the 1-second step has sequences longer than the 900-symbol chunk of the fit (45 of 875).
+
+\paragraph{Fixed \arthree{} and data weights.} The per-person minus shared \arthree{} ($R_{\mathrm{ar3}}$) is described only and does not decide the type: its medians in columns A and C are 0.0006 to 0.0141 at $k=5$ and 15. The weight of the writer's data is $N/(N+\tau)$ with $N$ the median number of training symbols; the 30-second columns are column A and the stretch at 30\,s. Prespecified sentence (moved here from the main text in the eighth version of the conditions): With the structure fixed at the \arthree{}, the per-person data carried a median weight of $1.0\times10^{-4}$ / 0.031 and $3.5\times10^{-4}$ / 0.001 in the 30-second columns with $\tau$ chosen on others (0.010 / 0.031 and 0.010 / 0.031 at $\tau$ = 10,000), and for the \hmmthree{} that decides the type 0.512 / 1.000 and 0.095 / 1.000 ($k=5$ / $k=15$); because a small weight can make the comparison with the fixed AR-HMM uninformative at so few symbols, this study does not judge whether the gap vanishes against a shared structure that can carry the dependence (values in this section). The joint choice picks the \hmmthree{} for every writer in column A at 30\,s and the \arone{} for every writer in column C at 30\,s ($k=5$).
+
+\paragraph{Recommendation (1) by step} (column A, sign of the median of per-person \hmmthree{} minus own chain in the two cells; steps 1, 5, 10, 15, 30\,s): neither cell positive, neither cell positive, mixed, both positive, both positive. Own chain minus shared \hmmthree{} at the same steps: both positive, both positive, both positive, mixed, neither cell positive. Share of writers favouring the per-person \hmmthree{} at 15\,s: 0.94 and 0.65.
+
+\paragraph{Records.} One deviation after the result was read: in an eighth version of the conditions, the placement of the prespecified sentences in the main text was changed without changing their words, rules or type (the reservations appear once, in Section~4.6 of the main text; the data-weight sentence moved to this section; the step-boundary sentences moved from after recommendation~(1) to the end of Section~4.6, with the sentence on the own chain against the shared model placed before the parenthesis on 10\,s so that it refers to the boundary step). \paragraph{Records.} Two deviations before any result of the comparison was read. (a) In 139 of 875 CoAuthor units, 147 consecutive feature rows were 2\,s apart instead of 1\,s (one missing row; 0.025\% of rows); the prespecified check stopped the run, and the researcher allowed a 2-second difference. The coarser grids and phases are defined by time and are unaffected; a contiguous stretch with a missing row covers one second more. (b) The first run, on another machine, failed the prespecified reproduction of the two ends against S13 at a relative tolerance of $10^{-9}$ (116 and 144 of about 6,800 values; on that machine the code of S13 itself differed from S13 at the same values, and this check's code matched it exactly); as prespecified, everything was rerun on the machine of S13, where both ends reproduced with no difference.
+
+\Ssec{16}{Sizes of the same-structure gain: a frequency tilt and synthetic writers (post hoc)}
+
+\paragraph{Status.} Both checks were added after a review of the revised manuscript, that is, after seeing all other results (change (g) of S8). Their conditions (sixth version), reading rules and main-text sentences were committed before their code and computation; they report sizes and do not test the reading of Section~4.2 of the main text, and they are neither evidence for nor against contribution (1). Gains are evaluation log-likelihoods per symbol (nats) on the 15-session CoAuthor panel, $k=5$ / 15, the same 17 writers and evaluation units as the main analysis. All medians computed for these checks are lower medians (\texttt{numpy.quantile}, \texttt{method="inverted\_cdf"}); inside the choice of $\tau$ the median is that of the main analysis. Tables report this generator and procedure only.
+
+\paragraph{Frequency tilt: construction.} The shared \hmmthree{} without the writer (refitted as in the main analysis) has initial distribution $\pi$, transitions $A$ and emissions $B_k$. Its symbol marginal is $\bar m(s)=\sum_k q_k B_k(s)$ with $q=\sum_{\mathrm{seq}}\sum_{t<\mathrm{len}}\pi A^t/\sum_{\mathrm{seq}}\mathrm{len}$ over the writer's training sequences. The target is $p_w^\tau(s)=(n_w(s)+0.5+\tau\bar m(s))/(N_w+13+\tau)$ with $n_w$ the writer's training counts. The tilt keeps $\pi$ and $A$ and sets $B'_k(s)\propto B_k(s)v(s)$ with one weight $v$ per symbol, common to all states, solved by iteration until the marginal matches $p_w^\tau$ within $10^{-10}$ (at most 10,000 iterations). This is one tilt, not a fitted adaptation; the per-person fit at $\tau=0$ starts from the shared model (and from one random start, keeping the better fit). $\tau$ is chosen on other writers from the grid of the main analysis ($0$ to $10^6$ and $\infty$, where $\infty$ is the shared model itself). GF is the tilted minus the shared \hmmthree{}, G3 the per-person minus the shared \hmmthree{} (both with $\tau$ chosen on other writers), and $\varphi$ the ratio of their medians.
+
+\paragraph{Frequency tilt: checks and results.} The refitted shared models reproduced the stored values of all 17 writers (largest relative difference 0.0; tolerance $10^{-9}$), the recounted median G3 matched the main analysis (difference 0.0; tolerance $10^{-12}$), and the tilt was solved for every writer and $\tau$.
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+$k$ & GF & G3 & $\varphi$ & G3$-$GF & G3$>$GF & GF$>0$ & GF$\ge$G3/2 \\
+\midrule
+5 & 0.050 & 0.188 & 0.26 & 0.189 & 16 of 17 & 0.65 & 7 of 17 \\
+15 & 0.104 & 0.165 & 0.63 & 0.097 & 17 of 17 & 0.59 & 9 of 17 \\
+\bottomrule
+\end{tabular}
+\end{center}
+GF interquartile range: [$-$0.042, 0.129] and [$-$0.028, 0.183]. Bootstrap intervals (2,000 resamples of writers with the fitted values fixed, so they omit the variation of the shared fit and of the choice of $\tau$): GF [$-$0.042, 0.129] and [$-$0.028, 0.183]; $\varphi$ [$-$0.32, 0.59] and [$-$0.23, 0.81]. Chosen $\tau$: 1,000 for all 17 writers at $k=5$; 0 for 8 and 100 for 9 writers at $k=15$. Median GF with $\tau$ fixed at 0: 0.045 and 0.105. Largest absolute difference between the tilted marginal and the marginal weighted by evaluation lengths (median over writers): $3.0\times10^{-4}$ and $3.6\times10^{-4}$. Order axis (no words attached): zero-order per-person minus shared zero-order (one-state HMM, base 0.5, $\tau$ chosen on other writers) 0.217 and 0.223; per-person \hmmthree{} gain 0.188 and 0.165; two-stage remainder (\arthree{}) $5.5\times10^{-4}$ and $4.1\times10^{-4}$. Word: a gain between a tenth and half as large as the per-person gain at $k=5$ and a gain at least half as large as the per-person gain at $k=15$.
+
+\paragraph{Synthetic writers: construction.} All writers come from the generator of the second null (S10; $m_0$ with $\alpha=0.03$, $K=3$; 17 panel writers with 20 units and 26 shared-only writers with 5 units, 600 to 700 symbols per unit) and are fitted as in S10 (four structures for the shared models, nine values of $\tau$ chosen on other writers, no folds). Each unit draws its generating model as $m_0$ moved towards a difference $D$ with the calibrated $\lambda$ (0.38665 for a planted size $g^*=10^{-2}$, 0.79546 for $3\times10^{-2}$). Four kinds: none (N, the 15 negative controls of the second null); stable for a writer (W, the dose series of the second null, seeds 0 to 9); persisting (P), where each unit keeps the previous unit's $D$ with probability $\rho=0.9$ and otherwise uses a fresh draw (expected run of ten units); and non-persisting (I, $\rho=0$), the control, whose differences change with every unit and so cannot be read from earlier units. P and I are new (seeds 0 to 9 at both sizes); with $\rho=1$ the new driver reproduced the stored W replicate in all 2,006 compared values (largest difference 0.0; tolerance $10^{-12}$). Within a seed and size, W, P and I share unit lengths, sequence random numbers and fitting random numbers, and differ only in which $D$ each unit uses. The share of training symbols that have the evaluation unit's $D$ is, analytically, 0.604 and 0.390 in expectation for P (1 for W, 0 for I). Per replicate, $m_r$ is the median over the 17 writers of per-person minus shared \hmmthree{}; $U_c$ is the median over seeds of $(m_{c,s}-m_{I,s})/g^*$, the paired difference to the control in units of the planted size. Because I also changes the generating model in every unit, $U$ includes losses the control causes and changes in the choice of $\tau$ and in the shared model; it does not isolate an amplification by a misspecified structure.
+
+\paragraph{Synthetic writers: results.} Seeds in band: number of the ten seeds whose $U_{c,s}$ falls in the same reading band as $U_c$; fewer than eight is reported as ``not stable across seeds''. The ar3 column is the same paired difference for per-person minus shared \arthree{} (the generator's structure); ``per writer'' is the median over seeds of the median over writers of the paired difference; $A_c=(M_c-M_N)/g^*$.
+\begin{center}\small
+\begin{tabular}{llrrrrrrl}
+\toprule
+\multicolumn{9}{l}{$k=5$} \\
+$g^*$ & Differences & $U$ & mean & ar3 & per writer & $(M_c-M_I)/g^*$ & $A_c$ & Seeds in band \\
+\midrule
+$3\times10^{-2}$ & stable & 2.47 & 2.91 & 0.009 & 2.46 & 2.47 & 2.47 & 7 of 10 \\
+$3\times10^{-2}$ & persisting & 1.08 & 1.11 & 0.007 & 1.18 & 1.09 & 1.09 & 6 of 10 \\
+$10^{-2}$ & stable & 0.82 & 1.56 & 0.003 & 0.81 & 0.82 & 0.82 & 4 of 10 \\
+$10^{-2}$ & persisting & 0.33 & 0.44 & $-$0.004 & 0.36 & 0.29 & 0.29 & 10 of 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\small
+\begin{tabular}{llrrrrrrl}
+\toprule
+\multicolumn{9}{l}{$k=15$} \\
+$g^*$ & Differences & $U$ & mean & ar3 & per writer & $(M_c-M_I)/g^*$ & $A_c$ & Seeds in band \\
+\midrule
+$3\times10^{-2}$ & stable & 4.04 & 4.54 & 0.011 & 4.18 & 4.04 & 4.05 & 8 of 10 \\
+$3\times10^{-2}$ & persisting & 0.73 & 1.16 & 0.012 & 0.75 & 0.74 & 0.75 & 3 of 10 \\
+$10^{-2}$ & stable & 2.48 & 3.70 & 0.018 & 2.46 & 2.48 & 2.48 & 4 of 10 \\
+$10^{-2}$ & persisting & 0.48 & 0.49 & $4.4\times10^{-4}$ & 0.54 & 0.43 & 0.43 & 8 of 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Words at $g^*=3\times10^{-2}$: stable differences, one to three times the planted size at $k=5$ (not stable across seeds, 7 of 10 in this band) and at least three times the planted size at $k=15$; persisting differences, one to three times the planted size at $k=5$ (not stable across seeds, 6 of 10 in this band) and less than the planted size at $k=15$ (not stable across seeds, 3 of 10 in this band). In no cell did most writers choose the largest shrinkage. Control loss $(M_I-M_N)/g^*$: $2.1\times10^{-4}$ and 0.004 at $3\times10^{-2}$, $5.9\times10^{-4}$ and $-$0.004 at $10^{-2}$. Median over seeds of $(m_P-m_W)/g^*$: $-$1.64 and $-$3.52 at $3\times10^{-2}$, $-$0.77 and $-$4.00 at $10^{-2}$.
+
+Per cell ($M$ median of $m_r$; per-person and shared: medians of their evaluation values; $\tau$ (of the per-person \hmmthree{}): writers choosing 0, an inner value, $10^6$ or $\infty$; shared fraction: analytic expectation / realized value, the median over seeds of the median over writers, which is not the same quantity as the expectation; realized: the planted size realized in the evaluation units; $\nu=M/$real gain):
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrrr}
+\toprule
+\multicolumn{9}{l}{$k=5$} \\
+Cell & $M$ & range of $m_r$ & per-person & shared & $\tau$: 0 / inner / $10^6$ / $\infty$ & shared fraction & realized & $\nu$ \\
+\midrule
+N & $5.8\times10^{-5}$ & [0.000, $5.5\times10^{-4}$] & $-$1.226 & $-$1.226 & 0 / 42 / 196 / 17 & -- & 0.000 & $3.1\times10^{-4}$ \\
+W, $3\times10^{-2}$ & 0.074 & [0.035, 0.145] & $-$0.940 & $-$1.068 & 58 / 112 / 0 / 0 & 1.00 / 1.00 & 0.036 & 0.395 \\
+P, $3\times10^{-2}$ & 0.033 & [0.010, 0.067] & $-$0.968 & $-$1.005 & 17 / 153 / 0 / 0 & 0.60 / 0.79 & 0.036 & 0.173 \\
+I, $3\times10^{-2}$ & $6.4\times10^{-5}$ & [0.000, 0.002] & $-$0.988 & $-$0.995 & 0 / 51 / 102 / 17 & 0.00 / 0.00 & 0.037 & $3.4\times10^{-4}$ \\
+W, $10^{-2}$ & 0.008 & [$-$0.013, 0.038] & $-$1.123 & $-$1.160 & 35 / 135 / 0 / 0 & 1.00 / 1.00 & 0.011 & 0.044 \\
+P, $10^{-2}$ & 0.003 & [$6.7\times10^{-4}$, 0.010] & $-$1.154 & $-$1.146 & 0 / 170 / 0 / 0 & 0.60 / 0.79 & 0.011 & 0.016 \\
+I, $10^{-2}$ & $6.4\times10^{-5}$ & [$-3.4\times10^{-4}$, $5.7\times10^{-4}$] & $-$1.156 & $-$1.156 & 0 / 50 / 112 / 8 & 0.00 / 0.00 & 0.013 & $3.4\times10^{-4}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrrr}
+\toprule
+\multicolumn{9}{l}{$k=15$} \\
+Cell & $M$ & range of $m_r$ & per-person & shared & $\tau$: 0 / inner / $10^6$ / $\infty$ & shared fraction & realized & $\nu$ \\
+\midrule
+N & $5.2\times10^{-5}$ & [$-8.3\times10^{-4}$, $4.6\times10^{-4}$] & $-$1.226 & $-$1.226 & 0 / 93 / 128 / 34 & -- & 0.000 & $3.2\times10^{-4}$ \\
+W, $3\times10^{-2}$ & 0.121 & [0.067, 0.200] & $-$0.875 & $-$1.068 & 120 / 50 / 0 / 0 & 1.00 / 1.00 & 0.036 & 0.736 \\
+P, $3\times10^{-2}$ & 0.022 & [$-$0.010, 0.097] & $-$0.965 & $-$1.005 & 18 / 152 / 0 / 0 & 0.39 / 0.31 & 0.036 & 0.136 \\
+I, $3\times10^{-2}$ & $1.6\times10^{-4}$ & [$-6.5\times10^{-6}$, 0.004] & $-$0.993 & $-$0.995 & 0 / 93 / 43 / 34 & 0.00 / 0.00 & 0.037 & $9.7\times10^{-4}$ \\
+W, $10^{-2}$ & 0.025 & [0.010, 0.084] & $-$1.104 & $-$1.160 & 77 / 93 / 0 / 0 & 1.00 / 1.00 & 0.011 & 0.151 \\
+P, $10^{-2}$ & 0.004 & [$-2.4\times10^{-4}$, 0.011] & $-$1.170 & $-$1.146 & 8 / 162 / 0 / 0 & 0.39 / 0.31 & 0.011 & 0.026 \\
+I, $10^{-2}$ & $1.2\times10^{-5}$ & [$-$0.001, 0.001] & $-$1.159 & $-$1.156 & 0 / 85 / 77 / 8 & 0.00 / 0.00 & 0.013 & $7.1\times10^{-5}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+Share of writers with a positive gain, at $k=5$ / 15: N 0.66 / 0.54; W 0.79 / 0.90 ($3\times10^{-2}$) and 0.68 / 0.75 ($10^{-2}$); P 0.70 / 0.66 and 0.64 / 0.61; I 0.54 / 0.40 and 0.56 / 0.52. Ratio of the median \hmmthree{} gain to the median two-stage remainder: W 36.4 / 60.8 and 6.1 / 16.8; P 19.7 / 14.3 and 1.9 / 3.3; I and N below 0.12 (real panel about 340 and 400). $M(k=15)/M(k=5)$: W 1.64 and 3.01, P 0.69 and 1.47 (real panel 0.877). Median training symbols: 3,252 and 9,744 (real panel 3,234 and 9,673).
+
+\paragraph{Predictions and deviations.} Predictions were written before computation; we apply them to the main size $3\times10^{-2}$ by direction only (this application was decided after seeing results) and list the $10^{-2}$ size in the same form. N: gain near zero or small and positive; result $5.8\times10^{-5}$ / $5.2\times10^{-5}$. W above the planted size against the control: 2.47 / 4.04; at $10^{-2}$, 0.82 at $k=5$ (missed, below the planted size). P below W: yes at both sizes. P smaller at $k=15$ than at $k=5$: 0.73 below 1.08; at $10^{-2}$, 0.48 above 0.33 (missed, larger at $k=15$). No prediction was set for the tilt. Deviations: the first run on the computing machine stopped inside the reproduction check of the new driver, before any value of either check existed, because one line read the stored calibration file at the wrong level; the line was corrected, all synthetic gates and code mutations were rerun with the corrected code, and the full run followed. The main-text sentences were assembled from the stored summary on a second machine with the same word counter. Words, rules and sentences were not changed after seeing results.
+
+\paragraph{Findings not specified in advance.} (i) The realized shared fraction for P (0.79 / 0.31) differs from the expectation (0.60 / 0.39) mainly because it is a median of a skewed per-writer share; the mean over the 170 synthetic writers is 0.65 / 0.42. (ii) No writer chose $10^6$ or $\infty$ with stable or persisting differences, whereas with none and with non-persisting differences 45\% to 84\% of writers did. (iii) With the tilt, the chosen $\tau$ was 1,000 for every writer at $k=5$ and 0 or 100 at $k=15$, where GF with $\tau$ fixed at 0 is almost the same (0.105 against 0.104). (iv) Because the medians are lower medians, the bootstrap interval of the median GF coincides with its interquartile range for 17 writers. Rescaling (decided after review, not prespecified): in units of each cell's median realized planted size (seed-level realized sizes were not stored), $U$ would be W 2.07 / 3.38 and P 0.89 / 0.60 at $3\times10^{-2}$, and W 0.74 / 2.26 and P 0.30 / 0.43 at $10^{-2}$; only the word for persisting differences at $k=5$ and $3\times10^{-2}$ would change, to less than the planted size.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

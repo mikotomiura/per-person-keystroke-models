@@ -13,14 +13,14 @@
   <img alt="Python 3.11 and 3.14" src="https://img.shields.io/badge/python-3.11%20%7C%203.14-4b8bbe">
   <img alt="NumPy 2.4 and 2.5" src="https://img.shields.io/badge/numpy-2.4%20%7C%202.5-4d77cf">
   <img alt="Data: public datasets, not redistributed" src="https://img.shields.io/badge/data-public%2C%20not%20redistributed-5c5c5c">
-  <a href="https://doi.org/10.5281/zenodo.24395569"><img alt="DOI 10.5281/zenodo.24395569" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24395569-1682d4"></a>
+  <a href="https://doi.org/10.5281/zenodo.24817852"><img alt="DOI 10.5281/zenodo.24817852" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24817852-1682d4"></a>
 </p>
 
 <p align="center"><b>English</b> | <a href="README.ja.md">日本語</a></p>
 
 This repository accompanies the manuscript *Per-person sequence models of keystroke behaviour: what remains of the gain
 against stronger comparisons* (Mikoto Miura). It holds the symbolization kit, the fitting and evaluation code of the
-four analyses and the twelve later checks, the conditions committed before each computation, the aggregate and
+four analyses and the fifteen later checks, the conditions committed before each computation, the aggregate and
 synthetic results, and the LaTeX sources of the manuscript and its supplement (Online Resource 1).
 
 ## The finding in one figure
@@ -90,6 +90,9 @@ the other writers, never on the held-out sessions of the writer being scored.
 | Checks 7 and 8: choice by the mean, pause share (S6) | `20261111-objective-and-pause` | `obj.py` |
 | Checks 9, 10 and 12: writer split, smoothing checks, score without first symbols (S9, S4) | `20261112-selection-split-and-smoothing` | `ab.py`, `compute.py`, `sym.py`, `ctrl.py`, `r7.py` |
 | Check 11: second null (S10) | `20261113-null-from-shared` | `fit_m0.py`, `null.py` |
+| Check 13: identification in one-state transition tables, first and second version (S14) | `20261122-per-person-weight-eye`, `20261126-per-person-weight-eye-v2` | `eye.py`, `gen.py`, `run_eye.py`, `realdata.py` |
+| Check 14: comparison of steps in unsmoothed symbols (S15) | `20261127-window-overlap-dose` | `load_dose.py`, `drive.py`, `analyze.py`, `readings.py` |
+| Check 15: frequency tilt and synthetic writers (S16) | `20261130-gain-source` | `fcore.py`, `rd.py`, `score.py`, `analyze.py` |
 | CS1 holdout draw and conversion | `20261104-cs1-landscape` | `make_holdout_cs1.py`, `build_cs1.py` |
 | CoAuthor conversion and holdout draw (upstream) | `20261031-*`, `20261101-*`, `20261102-*` (scripts only) | `convert.py`, `add_feat.py`, `build_coauthor.py`, `make_holdout.py` |
 
@@ -102,7 +105,7 @@ document in English with its first commit time (the Japanese originals are autho
 ## Repository map
 
 ```
-experiments/          the 18 experiment directories above (code, conditions, notes, aggregate results)
+experiments/          the 22 experiment directories above (code, conditions, notes, aggregate results)
 kit/symbols/          the symbolization kit: adapters, symbolizer, constants, self-test, conformance test,
                       per-record SHA-256 of the symbols of every CoAuthor session and CS1 2021 assignment
 paper/                LaTeX sources of the manuscript and Online Resource 1, figure data (paper/BUILD.md)
@@ -128,8 +131,10 @@ bash tools/verify.sh "$DATA_DIR"     # with the public data downloaded (layout b
 2. **SHA-256 records** (`tools/check_pins.py`): each experiment that reuses another's code loads it through a
    `pinned*.py` module that stops if a loaded file differs from the value fixed in its conditions; all eight import.
    Every file recorded in a `results/provenance*.json` that is part of this release has the recorded SHA-256 (as
-   released, or with CRLF line ends for the runs on Windows), with one listed exception: `sens_report.py` was extended
-   after its first run to read six added replicates. Positive controls change one byte and expect a failure.
+   released, or with CRLF line ends for the runs on Windows), with three listed exceptions, each edited after its run:
+   `sens_report.py` was extended to read six added replicates; the docstring of the first `d9.py` of S14 was corrected;
+   the conditions of S15 were moved to an eighth version that only places the prespecified sentences in the manuscript
+   (a recorded deviation). Positive controls change one byte and expect a failure.
 3. **README figures** (`tools/readme_media.py --check`): the figure above equals the manuscript's figure data.
 4. **Release check** (`tools/check_release.py`) and its positive controls: no raw data, no writer identifiers, no
    container as large as a panel (9 writers or more) outside the listed synthetic places, no secret or local path, in
@@ -173,19 +178,25 @@ order is the order of the table above (directory names are dates).
 - **The data and per-writer values of real writers.** Anyone can recompute them from the public data with this code,
   so the release is limited to aggregate and synthetic values. Synthetic writers of the sensitivity checks and the
   nulls are kept per writer (`results/replicates/`); they are made up by the code. Aggregates include, as in the
-  manuscript, ranges over writers such as the pause share.
+  manuscript, ranges over writers such as the pause share. For S14 the four real-data files of
+  `20261126-per-person-weight-eye-v2/results/realdata/` that hold per-writer values (`main.json`,
+  `main_before_fix.json`, `pre.json`, `pre_before_fix.json`) are left out; `realdata.py` recomputes them.
 - **The lists of holdout writers.** The scripts redraw them from the data with the seeds in `SEED`
   (`make_holdout.py`, `make_holdout_cs1.py`).
 - **The rest of the development repository.** The experiments were copied from a private repository; the commit ids
   in the records refer to it and are given for the authors' own checks. `gse-commits.tsv` gives, for each file, when
   it was first and last committed there, so that a reader can compare when each set of conditions and each result
   was committed.
-- **One file differs from the development copy:** in `paper/supplement.tex` two header comment lines are shortened
-  and an empty header line is left in place. Every other file is byte-identical to the commits in `gse-source.tsv`.
+- **Files that differ from the development copy:** in `paper/supplement.tex` two header comment lines are shortened
+  and an empty header line is left in place; in the self-tests and mutation records of S14 (`results/v1/` and
+  `results/hpz2/v1/` of the two weight-eye directories, 30 files) the start of absolute paths on the computers used
+  is replaced by `<checkout>` or `<DATA_DIR>`; in `20261122-per-person-weight-eye/conditions.md` two passages about
+  the manuscript's handling are replaced by a bracketed note (the SHA-256 recorded under `conditions` in its
+  provenance files is that of the original). Every other file is byte-identical to the commits in `gse-source.tsv`.
 
 ## Citation and license
 
-Please cite the archive (doi:[10.5281/zenodo.24395569](https://doi.org/10.5281/zenodo.24395569); `CITATION.cff`) and
+Please cite the archive (doi:[10.5281/zenodo.24817852](https://doi.org/10.5281/zenodo.24817852); `CITATION.cff`) and
 the manuscript. Code (`tools/`, the Python files of `kit/symbols/`, the scripts under `experiments/`) is licensed
 under MIT or Apache-2.0 at your option; records, results, figures and documents under CC BY 4.0 (`LICENSE-docs`). The
 datasets keep their own terms: CoAuthor (Lee, Liang and Yang, CHI 2022) and the CS1 keystroke data (Edwards, Hart and

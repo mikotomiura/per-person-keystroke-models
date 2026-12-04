@@ -1,0 +1,90 @@
+{
+ "units": 875,
+ "columns": {
+  "A1": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "A30": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "A5": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "A10": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "A15": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "C5": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "C10": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "C15": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "C30": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "B5": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "B10": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "B15": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "B30": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "P1-5": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "P1-10": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "P1-15": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "P1-30": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "P3-5": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "P3-10": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "P3-15": {
+   "series": 875,
+   "mismatched": 0
+  },
+  "P3-30": {
+   "series": 875,
+   "mismatched": 0
+  }
+ },
+ "passed": true
+}

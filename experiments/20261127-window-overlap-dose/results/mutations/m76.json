@@ -1,0 +1,15 @@
+{
+ "run_id": "synth-20261130T125718-60",
+ "mutate": [
+  "m76"
+ ],
+ "P-TIME": {
+  "passed": false,
+  "gap_input_stopped": false,
+  "clean_input_loaded": true,
+  "one_row_skip_loaded": true,
+  "seconds": 0.14013338088989258
+ },
+ "seconds": 0.14013338088989258,
+ "all_passed": false
+}

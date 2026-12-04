@@ -1,0 +1,33 @@
+{
+ "run_id": "synth-20261130T125718-60",
+ "mutate": [
+  "m66"
+ ],
+ "P-MI": {
+  "passed": false,
+  "true_mi": 1.3537889321959558,
+  "long_mm": 1.3515429800140089,
+  "long_ok": true,
+  "short": {
+   "indep": {
+    "M_diff_median": 0.002500923433700425,
+    "M_median": 0.2684792536032723
+   },
+   "markov": {
+    "M_diff_median": 1.1503820834954985,
+    "M_median": 1.5927528640891615
+   },
+   "mixture": {
+    "M_diff_median": 2.076286887106593e-05,
+    "M_median": 0.43602987155758827
+   }
+  },
+  "short_ok": true,
+  "mixture_ok": true,
+  "hand_ok": false,
+  "shuffle_mean_of_20_ok": false,
+  "seconds": 0.1962604522705078
+ },
+ "seconds": 0.1962604522705078,
+ "all_passed": false
+}

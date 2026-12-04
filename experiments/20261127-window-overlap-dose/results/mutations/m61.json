@@ -1,0 +1,14 @@
+{
+ "run_id": "synth-20261130T125718-60",
+ "mutate": [
+  "m61"
+ ],
+ "P-STRIDE": {
+  "passed": false,
+  "series_checked": 30,
+  "mismatched": 6,
+  "seconds": 0.005532979965209961
+ },
+ "seconds": 0.005532979965209961,
+ "all_passed": false
+}
