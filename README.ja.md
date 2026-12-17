@@ -19,7 +19,7 @@
 <p align="center"><a href="README.md">English</a> | <b>日本語</b></p>
 
 この repo は、原稿 *Per-person sequence models of keystroke behaviour: what remains of the gain against stronger
-comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 つの解析と後の 15 の確かめの当てはめと評価のコード、
+comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 つの解析と後の 17 の確かめの当てはめと評価のコード、
 計算の前にコミットした条件、集計と合成の値、原稿と補足（Online Resource 1）の LaTeX を収めています。
 
 ## 1 枚の図で見る結果
@@ -89,6 +89,8 @@ comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 �
 | 確かめ 13: 1 状態の遷移の表での識別、最初の版と第 2 の版（S14） | `20261122-per-person-weight-eye`, `20261126-per-person-weight-eye-v2` | `eye.py`, `gen.py`, `run_eye.py`, `realdata.py` |
 | 確かめ 14: 平滑なしの記号での歩みの比べ（S15） | `20261127-window-overlap-dose` | `load_dose.py`, `drive.py`, `analyze.py`, `readings.py` |
 | 確かめ 15: 頻度の傾けと合成の書き手（S16） | `20261130-gain-source` | `fcore.py`, `rd.py`, `score.py`, `analyze.py` |
+| 確かめ 16: 束ねの強さの経験ベイズの推定・事後（`paper/` の原稿には無い） | `20261217-paper3-empirical-bayes-shrinkage` | `eb.py`, `vb.py`, `report.py` |
+| 確かめ 17: 同じ基の平滑での得と残りの比と区間・事後（`paper/` の原稿には無い） | `20261217-paper3-ratio-same-smoothing` | `ratio.py` |
 | CS1 の取り置きの抽選と変換 | `20261104-cs1-landscape` | `make_holdout_cs1.py`, `build_cs1.py` |
 | CoAuthor の変換と取り置きの抽選（上流） | `20261031-*`・`20261101-*`・`20261102-*`（スクリプトだけ） | `convert.py`, `add_feat.py`, `build_coauthor.py`, `make_holdout.py` |
 
@@ -101,7 +103,7 @@ comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 �
 ## 中身の地図
 
 ```
-experiments/          上の表の 22 の実験（コード・条件・notes・集計の結果）
+experiments/          上の表の 24 の実験（コード・条件・notes・集計の結果）
 kit/symbols/          記号化の kit: 読み込み・記号器・定数・自己検査・適合検査、
                       CoAuthor の全セッションと CS1 2021 の全課題の記号の SHA-256
 paper/                原稿と Online Resource 1 の LaTeX、図の値（paper/BUILD.md）
@@ -181,7 +183,9 @@ replay の道具 `gse-replay`（SHA-256 `26cae610…33bb3`）を呼びます。�
   S14 の自己検査と変異の記録（2 つの weight-eye の `results/v1/` と `results/hpz2/v1/`・30 ファイル）で、使った
   計算機の絶対パスの頭を `<checkout>` か `<DATA_DIR>` に置き換えました。`20261122-per-person-weight-eye/conditions.md`
   で、原稿の扱いを書いた 2 か所を角括弧の注に置き換えました（その provenance の `conditions` に記録した SHA-256 は
-  元の版のものです）。他のファイルはすべて `gse-source.tsv` のコミットとバイト単位で同じです。
+  元の版のものです）。2026-12-17 の 2 つの確かめの `conditions.md` で、原稿の版の名と、その名を含むパスを角括弧の
+  注に置き換えました（その provenance の `conditions_sha256` に記録した SHA-256 は元の版のものです）。他のファイルは
+  すべて `gse-source.tsv` のコミットとバイト単位で同じです。
 
 ## 引用と許諾
 

@@ -1,0 +1,33 @@
+{
+ "run_id": "20261217T145454-2504454",
+ "git_head": "fc662ad740ceb15c2313a192daf4ed67d1d97758",
+ "git_dirty_paths": [],
+ "scripts_sha256": {
+  "check_mutations.py": "a8f446ab858abb3626b30e0adb0551dfb162f92c0ba91d5affd9e4b0ad919524",
+  "ratio.py": "9f2dc64459141f71ee9789d3726c0bd16e1d10f5b7ea3155ce9eddb122370ce3",
+  "ratio_selftest.py": "32066449c3cc870c22e9328aa04592b94245186fc1b4cc422764e93133e7878c"
+ },
+ "sym_scripts_sha256": {
+  "sym.py": "89af1834356255c319c1b45b9b43e7995942692ce51a2ec90525718ea69e2a0d",
+  "compute.py": "df2dcb291eb8b385d3d1c4492f40d60764c8132d725c66cd467ca3ccc1ecbd6b",
+  "ab.py": "6eb301ac3257083793056d098afb598b898aee0e1ce0f095a1a2d2f96b7508f0",
+  "pinned4.py": "fbc19b1e394147b48d9f209911ce84029600455046abd33bc2f71684d50c6b2c"
+ },
+ "mode_pinned": {
+  "ml.py": "1cf816f8148066c5135867306fd5a8bc129b9dfc0e0705a158f9728cac47d265",
+  "hmm2.py": "f0e0888f8212d5887c6356b7451771370c4d3117404a304f20ecddfb156dfa0a",
+  "data.py": "dd93d58b5f942e72a89c77023237eb22f9e6cfa5849aa4e318b74990f6d182e5",
+  "hmm_b.py": "f86cca1fd864a29998c94c8ca451f6b5d060113ce4538f10f6d3d6d02fffff8a",
+  "results/summary.json": "b775d7cf08b9b826fac31a74a7d5048030aa67119da58e42ff19f9f358c18865"
+ },
+ "sym_summary_sha256": "e012ea96d438bb1628c26bb50b59e80659b9f12397513c965c30b491b8c73491",
+ "run_sh_sha256": "45be399281ad0faab6f02864d9ffb48334470d9b49e202f0daa265a0081fa7a7",
+ "conditions_sha256": "801c82a52fb918b72019b036330754a3c2e69263e4dc7dae42ca2858f1ec7c24",
+ "input_manifest_sha256": "e0163f1b48e94273a9d2e30fe6e6c76de642eae82311a6ca7c125896a3d74406",
+ "values_sha256": "f50bb4e3a3c06b1d31cf6b1ae1df1fc1d55cc6c49ad4f7f88a2b94e4fb08e64b",
+ "jobs": 16,
+ "python": "3.11.9",
+ "numpy": "2.4.6",
+ "scipy": "1.17.1",
+ "platform": "Windows-10-10.0.26300-SP0"
+}

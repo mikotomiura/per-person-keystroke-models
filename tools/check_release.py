@@ -89,6 +89,8 @@ SYNTHETIC = [  # (file, place in the JSON, reason); [#] stands for any index, # 
     (_GAIN + r"results/plan\.json", r"/seeds", "the seeds of the synthetic cells"),
     (r"experiments/(20261127-window-overlap-dose|20261130-gain-source)/results/provenance\.json", r"/git_dirty_paths",
      "file names changed in the work tree at run time"),
+    (r"experiments/20261217-paper3-empirical-bayes-shrinkage/results/summary\.json", r"/grid",
+     "the grid of tau values searched by the empirical Bayes estimate"),
     (r"kit/symbols/constants\.json", r"/key_categories/feature", "list of key categories"),
     (r"\.zenodo\.json", r"", "archive metadata"),
 ]
@@ -147,6 +149,9 @@ TABLES = {  # files whose tables of 9 or more rows were read: rows are cells of 
     "experiments/20261130-gain-source/conditions.md",
     "experiments/20261130-gain-source/notes.md",
     "experiments/20261130-gain-source/results/tables.md",
+    "experiments/20261217-paper3-empirical-bayes-shrinkage/notes.md",
+    "experiments/20261217-paper3-empirical-bayes-shrinkage/results/tables.md",
+    "experiments/20261217-paper3-ratio-same-smoothing/conditions.md",
 }
 ID_ALLOWED = {"kit/symbols/hashes/cs1_2021_sha256.csv": {"cs1-2021-subject"},
               "kit/symbols/hashes/coauthor_sha256.csv": {"coauthor-session"}}

@@ -1,0 +1,17 @@
+{
+ "run_id": "20261217T145454-2504454",
+ "values_sha256": "f50bb4e3a3c06b1d31cf6b1ae1df1fc1d55cc6c49ad4f7f88a2b94e4fb08e64b",
+ "p_repro_hmm1": {
+  "passed": true,
+  "max_abs_diff": 0.0,
+  "mismatched": 0,
+  "compared": 22
+ },
+ "p_repro_sym03": {
+  "passed": true,
+  "max_abs_diff": 0.0,
+  "mismatched": 0,
+  "compared": 34
+ },
+ "passed": true
+}

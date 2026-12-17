@@ -1,0 +1,45 @@
+{
+ "run_id": "20261217T125646-2496520",
+ "mutate": [
+  "e4"
+ ],
+ "V1": {
+  "passed": true,
+  "max_abs_diff": 4.547473508864641e-13
+ },
+ "V2": {
+  "passed": true,
+  "gap": [
+   2.9088583323469805,
+   1.1304657815131591
+  ]
+ },
+ "V4": {
+  "ar1_300": {
+   "tau_hat": 10000000.0,
+   "ratio": 33333.333333333336,
+   "passed": false
+  },
+  "ar1_10000": {
+   "tau_hat": 0.0,
+   "ratio": 0.0,
+   "passed": false
+  },
+  "hmm3_3000": {
+   "tau_hat": 0.0,
+   "ratio": 0.0,
+   "passed": false
+  },
+  "passed": false
+ },
+ "V5": {
+  "passed": true,
+  "bad": 0
+ },
+ "V3": {
+  "passed": true,
+  "decreases": 0,
+  "fits": 1331
+ },
+ "passed": false
+}

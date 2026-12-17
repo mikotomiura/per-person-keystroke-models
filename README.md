@@ -20,7 +20,7 @@
 
 This repository accompanies the manuscript *Per-person sequence models of keystroke behaviour: what remains of the gain
 against stronger comparisons* (Mikoto Miura). It holds the symbolization kit, the fitting and evaluation code of the
-four analyses and the fifteen later checks, the conditions committed before each computation, the aggregate and
+four analyses and the seventeen later checks, the conditions committed before each computation, the aggregate and
 synthetic results, and the LaTeX sources of the manuscript and its supplement (Online Resource 1).
 
 ## The finding in one figure
@@ -93,6 +93,8 @@ the other writers, never on the held-out sessions of the writer being scored.
 | Check 13: identification in one-state transition tables, first and second version (S14) | `20261122-per-person-weight-eye`, `20261126-per-person-weight-eye-v2` | `eye.py`, `gen.py`, `run_eye.py`, `realdata.py` |
 | Check 14: comparison of steps in unsmoothed symbols (S15) | `20261127-window-overlap-dose` | `load_dose.py`, `drive.py`, `analyze.py`, `readings.py` |
 | Check 15: frequency tilt and synthetic writers (S16) | `20261130-gain-source` | `fcore.py`, `rd.py`, `score.py`, `analyze.py` |
+| Check 16: empirical Bayes estimate of the shrinkage, post hoc (not in the sources under `paper/`) | `20261217-paper3-empirical-bayes-shrinkage` | `eb.py`, `vb.py`, `report.py` |
+| Check 17: gain and remainder at the same base smoothing, with intervals, post hoc (not in the sources under `paper/`) | `20261217-paper3-ratio-same-smoothing` | `ratio.py` |
 | CS1 holdout draw and conversion | `20261104-cs1-landscape` | `make_holdout_cs1.py`, `build_cs1.py` |
 | CoAuthor conversion and holdout draw (upstream) | `20261031-*`, `20261101-*`, `20261102-*` (scripts only) | `convert.py`, `add_feat.py`, `build_coauthor.py`, `make_holdout.py` |
 
@@ -105,7 +107,7 @@ document in English with its first commit time (the Japanese originals are autho
 ## Repository map
 
 ```
-experiments/          the 22 experiment directories above (code, conditions, notes, aggregate results)
+experiments/          the 24 experiment directories above (code, conditions, notes, aggregate results)
 kit/symbols/          the symbolization kit: adapters, symbolizer, constants, self-test, conformance test,
                       per-record SHA-256 of the symbols of every CoAuthor session and CS1 2021 assignment
 paper/                LaTeX sources of the manuscript and Online Resource 1, figure data (paper/BUILD.md)
@@ -192,7 +194,10 @@ order is the order of the table above (directory names are dates).
   `results/hpz2/v1/` of the two weight-eye directories, 30 files) the start of absolute paths on the computers used
   is replaced by `<checkout>` or `<DATA_DIR>`; in `20261122-per-person-weight-eye/conditions.md` two passages about
   the manuscript's handling are replaced by a bracketed note (the SHA-256 recorded under `conditions` in its
-  provenance files is that of the original). Every other file is byte-identical to the commits in `gse-source.tsv`.
+  provenance files is that of the original); in the `conditions.md` of the two checks of 2026-12-17 the name of a
+  manuscript version and a path that contains it are replaced by a bracketed note (the SHA-256 recorded as
+  `conditions_sha256` in their provenance files is that of the original). Every other file is byte-identical to the
+  commits in `gse-source.tsv`.
 
 ## Citation and license
 
