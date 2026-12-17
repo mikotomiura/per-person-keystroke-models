@@ -13,7 +13,7 @@
   <img alt="Python 3.11 and 3.14" src="https://img.shields.io/badge/python-3.11%20%7C%203.14-4b8bbe">
   <img alt="NumPy 2.4 and 2.5" src="https://img.shields.io/badge/numpy-2.4%20%7C%202.5-4d77cf">
   <img alt="Data: public datasets, not redistributed" src="https://img.shields.io/badge/data-public%2C%20not%20redistributed-5c5c5c">
-  <a href="https://doi.org/10.5281/zenodo.24817852"><img alt="DOI 10.5281/zenodo.24817852" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24817852-1682d4"></a>
+  <a href="https://doi.org/10.5281/zenodo.25333608"><img alt="DOI 10.5281/zenodo.25333608" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25333608-1682d4"></a>
 </p>
 
 <p align="center"><b>English</b> | <a href="README.ja.md">日本語</a></p>
@@ -201,7 +201,7 @@ order is the order of the table above (directory names are dates).
 
 ## Citation and license
 
-Please cite the archive (doi:[10.5281/zenodo.24817852](https://doi.org/10.5281/zenodo.24817852); `CITATION.cff`) and
+Please cite the archive (doi:[10.5281/zenodo.25333608](https://doi.org/10.5281/zenodo.25333608); `CITATION.cff`) and
 the manuscript. Code (`tools/`, the Python files of `kit/symbols/`, the scripts under `experiments/`) is licensed
 under MIT or Apache-2.0 at your option; records, results, figures and documents under CC BY 4.0 (`LICENSE-docs`). The
 datasets keep their own terms: CoAuthor (Lee, Liang and Yang, CHI 2022) and the CS1 keystroke data (Edwards, Hart and

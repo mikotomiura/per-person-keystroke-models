@@ -19,7 +19,7 @@ license:
   - MIT
   - Apache-2.0
   - CC-BY-4.0
-doi: 10.5281/zenodo.24817852
+doi: 10.5281/zenodo.25333608
 repository-code: "https://github.com/mikotomiura/per-person-keystroke-models"
 version: 1.2.0
 date-released: 2026-12-17
