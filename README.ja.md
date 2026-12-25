@@ -13,7 +13,7 @@
   <img alt="Python 3.11 と 3.14" src="https://img.shields.io/badge/python-3.11%20%7C%203.14-4b8bbe">
   <img alt="NumPy 2.4 と 2.5" src="https://img.shields.io/badge/numpy-2.4%20%7C%202.5-4d77cf">
   <img alt="データ: 再配布しない" src="https://img.shields.io/badge/data-not%20redistributed-5c5c5c">
-  <a href="https://doi.org/10.5281/zenodo.25333608"><img alt="DOI 10.5281/zenodo.25333608" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25333608-1682d4"></a>
+  <a href="https://doi.org/10.5281/zenodo.25628972"><img alt="DOI 10.5281/zenodo.25628972" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25628972-1682d4"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> | <b>日本語</b></p>
@@ -199,7 +199,7 @@ replay の道具 `gse-replay`（SHA-256 `26cae610…33bb3`）を呼びます。�
 
 ## 引用と許諾
 
-この公開物（doi:[10.5281/zenodo.25333608](https://doi.org/10.5281/zenodo.25333608)・`CITATION.cff`）と原稿を
+この公開物（doi:[10.5281/zenodo.25628972](https://doi.org/10.5281/zenodo.25628972)・`CITATION.cff`）と原稿を
 引用してください。コード（`tools/`・`kit/symbols/` の Python・`experiments/` の下のスクリプト）は MIT と
 Apache-2.0 のどちらかを選べます。記録・結果・図・文書は CC BY 4.0（`LICENSE-docs`）です。データはそれぞれの
 条件に従います: CoAuthor（Lee, Liang and Yang, CHI 2022）、CS1 の打鍵データ（Edwards, Hart and Shrestha,
