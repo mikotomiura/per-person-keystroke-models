@@ -1,0 +1,29 @@
+{
+ "files": 624,
+ "writers": 104,
+ "complete_3x2": true,
+ "writers_by_group": {
+  "baseline": 53,
+  "rotation": 51
+ },
+ "unknown_or_malformed": 0,
+ "errors": [],
+ "time_reversals": 0,
+ "symbols_not_0_25": 0,
+ "rows_off_grid": 0,
+ "empty_units": 0,
+ "rows_total": 758459,
+ "rows_per_unit_quartiles": [
+  992.0,
+  1195.0,
+  1413.0
+ ],
+ "units_with_gap_over_1s": 51,
+ "presses_total": 1732921,
+ "presses_other_by_ctrl_alt_win": 4855,
+ "units_cawin_held_at_end": 3,
+ "units_shift_held_at_end": 3,
+ "passed": true,
+ "obs_sha256": "bc80c3818a2da2ff0d32030d763e64d19d1e9a21c27ddd4edc8a0f41fa405b8c",
+ "holdout_sha256": "e1472c88e9826362ebb4ae2a9c68c46f2912fa1c7141f2f141e966f0de1373e9"
+}

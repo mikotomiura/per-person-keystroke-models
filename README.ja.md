@@ -12,14 +12,14 @@
   <a href="LICENSE-docs"><img alt="記録と結果: CC BY 4.0" src="https://img.shields.io/badge/records%20%26%20results-CC%20BY%204.0-d66e28"></a>
   <img alt="Python 3.11 と 3.14" src="https://img.shields.io/badge/python-3.11%20%7C%203.14-4b8bbe">
   <img alt="NumPy 2.4 と 2.5" src="https://img.shields.io/badge/numpy-2.4%20%7C%202.5-4d77cf">
-  <img alt="データ: 公開データ・再配布しない" src="https://img.shields.io/badge/data-public%2C%20not%20redistributed-5c5c5c">
+  <img alt="データ: 再配布しない" src="https://img.shields.io/badge/data-not%20redistributed-5c5c5c">
   <a href="https://doi.org/10.5281/zenodo.25333608"><img alt="DOI 10.5281/zenodo.25333608" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25333608-1682d4"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> | <b>日本語</b></p>
 
 この repo は、原稿 *Per-person sequence models of keystroke behaviour: what remains of the gain against stronger
-comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 つの解析と後の 17 の確かめの当てはめと評価のコード、
+comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 つの解析と後の 18 の確かめの当てはめと評価のコード、
 計算の前にコミットした条件、集計と合成の値、原稿と補足（Online Resource 1）の LaTeX を収めています。
 
 ## 1 枚の図で見る結果
@@ -91,6 +91,7 @@ comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 �
 | 確かめ 15: 頻度の傾けと合成の書き手（S16） | `20261130-gain-source` | `fcore.py`, `rd.py`, `score.py`, `analyze.py` |
 | 確かめ 16: 束ねの強さの経験ベイズの推定・事後（`paper/` の原稿には無い） | `20261217-paper3-empirical-bayes-shrinkage` | `eb.py`, `vb.py`, `report.py` |
 | 確かめ 17: 同じ基の平滑での得と残りの比と区間・事後（`paper/` の原稿には無い） | `20261217-paper3-ratio-same-smoothing` | `ratio.py` |
+| 確かめ 18: 約 28 日おきに取った同じ書き手の記録（UB の打鍵データ）での同じ比べ・事後（`paper/` の原稿には無い） | `20261223-paper3-ub-cross-day` | `ml.py`, `ub_adapter.py`, `build_obs.py`, `holdout.py` |
 | CS1 の取り置きの抽選と変換 | `20261104-cs1-landscape` | `make_holdout_cs1.py`, `build_cs1.py` |
 | CoAuthor の変換と取り置きの抽選（上流） | `20261031-*`・`20261101-*`・`20261102-*`（スクリプトだけ） | `convert.py`, `add_feat.py`, `build_coauthor.py`, `make_holdout.py` |
 
@@ -127,9 +128,10 @@ bash tools/verify.sh "$DATA_DIR"     # 公開データを下の配置で置い�
 2. **SHA-256 の記録**（`tools/check_pins.py`）: 他の実験のコードを使う実験は `pinned*.py` を通して読み込み、
    読み込むファイルが条件で固定した値と違えば止まります。8 本すべてが読み込めること。`results/provenance*.json`
    に記録したファイルのうち公開物にあるものは、記録の SHA-256 を持つこと（そのまま、または Windows で回した分は
-   改行を CRLF にして）。例外は名指しの 3 件で、どれも実行の後に書き足したものです: `sens_report.py` は足した 6 本の
+   改行を CRLF にして）。例外は名指しの 4 件で、どれも実行の後に書き足したものです: `sens_report.py` は足した 6 本の
    複製を読むよう書き足し、S14 の最初の版の `d9.py` は docstring を直し、S15 の条件は原稿の中の置き場だけを変える
-   第 8 版にしました（記録した逸脱）。陽性対照は 1 バイト変えて失敗を見ます。
+   第 8 版にしました（記録した逸脱）。この公開物では、確かめ 18 の `run.sh` の UB の書庫の場所を `$DATA_DIR` に
+   しました。陽性対照は 1 バイト変えて失敗を見ます。
 3. **README の図**（`tools/readme_media.py --check`）: 上の図が原稿の図の値と同じこと。
 4. **公開の検査**（`tools/check_release.py`）と陽性対照: 生データ・書き手の ID・パネルの人数（9 人）以上の大きさの
    入れ物（名指しした合成の場所を除く）・秘密・手元のパスが、ファイルにもコミットの情報にも無いこと。形を見る
@@ -145,8 +147,10 @@ NumPy の入った Python 3（実行は Windows で Python 3.11.9 と NumPy 2.4.
 |---|---|---|
 | CoAuthor v1.0 | <https://coauthor.stanford.edu>（セッションの書庫と 2 つのメタデータ） | `$DATA_DIR/coauthor/raw/` |
 | CS1 の打鍵 2021 年版 | Harvard Dataverse, doi:[10.7910/DVN/BVOF7S](https://doi.org/10.7910/DVN/BVOF7S)・version 7.0 | `$DATA_DIR/cs1/raw/2021/keystrokes.csv` |
+| UB の打鍵データ（確かめ 18 だけ） | 作成者から（Sun, &Ccedil;eker and Upadhyaya, 2016）・再配布を認めない利用の合意のもとで | `$DATA_DIR/UB_keystroke_dataset.zip`（または `UB_ZIP`） |
 
-使ったファイルの SHA-256 は、原稿の Online Resource 1（S3）と、それを読む `run.sh` にあります。
+使ったファイルの SHA-256 は、原稿の Online Resource 1（S3）と、それを読む `run.sh` にあります（UB の書庫は
+`20261223-paper3-ub-cross-day/run.sh` だけ）。
 
 **記号だけ確かめる。** kit は標準ライブラリだけで動きます。
 
@@ -174,8 +178,11 @@ replay の道具 `gse-replay`（SHA-256 `26cae610…33bb3`）を呼びます。�
   作った書き手です。集計には、原稿と同じく、休止の割合のような書き手の範囲も含みます。S14 では、
   `20261126-per-person-weight-eye-v2/results/realdata/` のうち書き手ごとの値を持つ実データの 4 ファイル
   （`main.json`・`main_before_fix.json`・`pre.json`・`pre_before_fix.json`）を外しました。`realdata.py` で計算し直せます。
+  確かめ 18 の UB のデータは公開データではありません。作成者が再配布を認めない合意のもとで提供するので、そこから
+  計算した集計（書き手の中央値・四分位・割合・人数・区間。最小と最大は出さない）だけを公開します。書き手ごとの値は
+  repo の外に書きました。
 - **取り置いた書き手の一覧。** スクリプトが `SEED` の種でデータから引き直します（`make_holdout.py`・
-  `make_holdout_cs1.py`）。
+  `make_holdout_cs1.py`。確かめ 18 は `holdout.py` が UB の書庫のファイル名から）。
 - **開発の repo の残り。** 実験は非公開の repo から写しました。記録の中のコミットの id はその repo を指し、著者の
   照合のために残しています。`gse-commits.tsv` は、ファイルごとにそこへ最初と最後にコミットした時刻を示すので、
   条件と結果がいつコミットされたかを比べられます。
@@ -184,7 +191,10 @@ replay の道具 `gse-replay`（SHA-256 `26cae610…33bb3`）を呼びます。�
   計算機の絶対パスの頭を `<checkout>` か `<DATA_DIR>` に置き換えました。`20261122-per-person-weight-eye/conditions.md`
   で、原稿の扱いを書いた 2 か所を角括弧の注に置き換えました（その provenance の `conditions` に記録した SHA-256 は
   元の版のものです）。2026-12-17 の 2 つの確かめの `conditions.md` で、原稿の版の名と、その名を含むパスを角括弧の
-  注に置き換えました（その provenance の `conditions_sha256` に記録した SHA-256 は元の版のものです）。他のファイルは
+  注に置き換えました（その provenance の `conditions_sha256` に記録した SHA-256 は元の版のものです）。確かめ 18 で、
+  `run.sh` の UB の書庫の既定の場所（使った計算機のパス）を `$DATA_DIR/UB_keystroke_dataset.zip` に置き換え（その
+  provenance の SHA-256 は実行したときの版のものです）、`notes.md` の 2 つの見出しの原稿の版の名を角括弧の注に
+  置き換えました。他のファイルは
   すべて `gse-source.tsv` のコミットとバイト単位で同じです。
 
 ## 引用と許諾
@@ -193,4 +203,5 @@ replay の道具 `gse-replay`（SHA-256 `26cae610…33bb3`）を呼びます。�
 引用してください。コード（`tools/`・`kit/symbols/` の Python・`experiments/` の下のスクリプト）は MIT と
 Apache-2.0 のどちらかを選べます。記録・結果・図・文書は CC BY 4.0（`LICENSE-docs`）です。データはそれぞれの
 条件に従います: CoAuthor（Lee, Liang and Yang, CHI 2022）、CS1 の打鍵データ（Edwards, Hart and Shrestha,
-Journal of Educational Data Mining, 2023）。
+Journal of Educational Data Mining, 2023）、UB の打鍵データ（Sun, &Ccedil;eker and Upadhyaya, IEEE WIFS 2016・
+作成者からだけ入手できる）。

@@ -1,0 +1,33 @@
+{
+ "run_id": "20261225T170713-2635455",
+ "git_head": "0f3ca50ea080a04166840a8555e7203129489dd3",
+ "git_dirty_paths": [
+  "?? experiments/20261223-paper3-ub-cross-day/results/"
+ ],
+ "files_sha256": {
+  "experiments/20261223-paper3-ub-cross-day/SEED": "431ed872e19d0c8f09c30885475853879ec8b41ee39a62740abadf2870b143f6",
+  "experiments/20261223-paper3-ub-cross-day/conditions.md": "7422bb1da8e8a5ef942050b47ceb44cf407510fae2e8a23c4dc164c741934927",
+  "experiments/20261223-paper3-ub-cross-day/mutate.sh": "cfa072dfaef2f3500c8480777c4c617a3c253a267ecd467afe7ce38ad1670512",
+  "experiments/20261223-paper3-ub-cross-day/run.sh": "f99edebd7541c9e6969fd9c178759f3f6b77cccfefc38c5a200ccbe7ee1be909",
+  "experiments/20261223-paper3-ub-cross-day/scripts/build_obs.py": "57377a40927746689555ce8832b8e184871b0865e44c78c2e679e8be926394e5",
+  "experiments/20261223-paper3-ub-cross-day/scripts/check_mutations.py": "1115f84efdba46ac40063c8cd887930b65a23d5066d9b775ab09cddd75ebc473",
+  "experiments/20261223-paper3-ub-cross-day/scripts/extract.py": "a83676d476ab179db4a50da648604f7a07e7c402080def5fe1b336e7c5939481",
+  "experiments/20261223-paper3-ub-cross-day/scripts/hmm2.py": "d71f4c206789b2dd33e2acc1569ac69a75006be2d33de227f7f094456a3966bc",
+  "experiments/20261223-paper3-ub-cross-day/scripts/hmm_b.py": "f86cca1fd864a29998c94c8ca451f6b5d060113ce4538f10f6d3d6d02fffff8a",
+  "experiments/20261223-paper3-ub-cross-day/scripts/holdout.py": "35c507774e83c398a6d78cdc3e9afbfe301122f7e5ecd35998b716dcfb5e39c3",
+  "experiments/20261223-paper3-ub-cross-day/scripts/ml.py": "21cabf2cca74d522fd95b8b46ddcd0a5152314e1b22ddd6e7e3ad2ce9eca081f",
+  "experiments/20261223-paper3-ub-cross-day/scripts/selftest.py": "6edd57e9607ea2b50e30f6b62f5c8ec1c894d5edf8429d6e0ce65aaddcafac8b",
+  "experiments/20261223-paper3-ub-cross-day/scripts/timing.py": "97330039c528f8a2c9ce64c06a82a7d172c688e983566b19cd19455e37f1b4ee",
+  "experiments/20261223-paper3-ub-cross-day/scripts/ub_adapter.py": "32a2e08075461a8e6eea951f5c1a2e2af09408f922aa704d20f2ccb35d70cdd7",
+  "papers/per-person-learning/kit/symbols/constants.json": "02026505567ec2f8d310c84f8fa57a1899ceca6b1d1c77fe41ac45cc1e955eed",
+  "papers/per-person-learning/kit/symbols/symbolizer.py": "41e469077d56cc27400fbdf987b465b9bc98f90ea95163e08b97458e04df5b4b"
+ },
+ "ub_zip_sha256": "afce922af45488b32c183c829286f712e40801ee342b47400c13233a1d794ef0",
+ "holdout_sha256": "e1472c88e9826362ebb4ae2a9c68c46f2912fa1c7141f2f141e966f0de1373e9",
+ "obs_sha256": "bc80c3818a2da2ff0d32030d763e64d19d1e9a21c27ddd4edc8a0f41fa405b8c",
+ "writer_values_sha256": "0fb4098156908da86f141b56eefe10ba2ff7fa1de455168bc781fc800636bf37",
+ "jobs": 16,
+ "platform": "Windows-10-10.0.26300-SP0",
+ "python": "3.11.9",
+ "numpy": "2.4.6"
+}

@@ -1,0 +1,12 @@
+{
+ "run_id": "20261225T170713-2635455",
+ "mutate": [
+  "y3"
+ ],
+ "P-SELW": {
+  "passed": false,
+  "flips": 184
+ },
+ "seconds": 0.5719707012176514,
+ "all_passed": false
+}

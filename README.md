@@ -12,7 +12,7 @@
   <a href="LICENSE-docs"><img alt="Records and results: CC BY 4.0" src="https://img.shields.io/badge/records%20%26%20results-CC%20BY%204.0-d66e28"></a>
   <img alt="Python 3.11 and 3.14" src="https://img.shields.io/badge/python-3.11%20%7C%203.14-4b8bbe">
   <img alt="NumPy 2.4 and 2.5" src="https://img.shields.io/badge/numpy-2.4%20%7C%202.5-4d77cf">
-  <img alt="Data: public datasets, not redistributed" src="https://img.shields.io/badge/data-public%2C%20not%20redistributed-5c5c5c">
+  <img alt="Data: not redistributed" src="https://img.shields.io/badge/data-not%20redistributed-5c5c5c">
   <a href="https://doi.org/10.5281/zenodo.25333608"><img alt="DOI 10.5281/zenodo.25333608" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25333608-1682d4"></a>
 </p>
 
@@ -20,7 +20,7 @@
 
 This repository accompanies the manuscript *Per-person sequence models of keystroke behaviour: what remains of the gain
 against stronger comparisons* (Mikoto Miura). It holds the symbolization kit, the fitting and evaluation code of the
-four analyses and the seventeen later checks, the conditions committed before each computation, the aggregate and
+four analyses and the eighteen later checks, the conditions committed before each computation, the aggregate and
 synthetic results, and the LaTeX sources of the manuscript and its supplement (Online Resource 1).
 
 ## The finding in one figure
@@ -95,6 +95,7 @@ the other writers, never on the held-out sessions of the writer being scored.
 | Check 15: frequency tilt and synthetic writers (S16) | `20261130-gain-source` | `fcore.py`, `rd.py`, `score.py`, `analyze.py` |
 | Check 16: empirical Bayes estimate of the shrinkage, post hoc (not in the sources under `paper/`) | `20261217-paper3-empirical-bayes-shrinkage` | `eb.py`, `vb.py`, `report.py` |
 | Check 17: gain and remainder at the same base smoothing, with intervals, post hoc (not in the sources under `paper/`) | `20261217-paper3-ratio-same-smoothing` | `ratio.py` |
+| Check 18: the same comparisons on records of the same writers taken about 28 days apart (UB keystroke dataset), post hoc (not in the sources under `paper/`) | `20261223-paper3-ub-cross-day` | `ml.py`, `ub_adapter.py`, `build_obs.py`, `holdout.py` |
 | CS1 holdout draw and conversion | `20261104-cs1-landscape` | `make_holdout_cs1.py`, `build_cs1.py` |
 | CoAuthor conversion and holdout draw (upstream) | `20261031-*`, `20261101-*`, `20261102-*` (scripts only) | `convert.py`, `add_feat.py`, `build_coauthor.py`, `make_holdout.py` |
 
@@ -133,10 +134,11 @@ bash tools/verify.sh "$DATA_DIR"     # with the public data downloaded (layout b
 2. **SHA-256 records** (`tools/check_pins.py`): each experiment that reuses another's code loads it through a
    `pinned*.py` module that stops if a loaded file differs from the value fixed in its conditions; all eight import.
    Every file recorded in a `results/provenance*.json` that is part of this release has the recorded SHA-256 (as
-   released, or with CRLF line ends for the runs on Windows), with three listed exceptions, each edited after its run:
+   released, or with CRLF line ends for the runs on Windows), with four listed exceptions, each edited after its run:
    `sens_report.py` was extended to read six added replicates; the docstring of the first `d9.py` of S14 was corrected;
    the conditions of S15 were moved to an eighth version that only places the prespecified sentences in the manuscript
-   (a recorded deviation). Positive controls change one byte and expect a failure.
+   (a recorded deviation); in this release the `run.sh` of check 18 points to `$DATA_DIR` for the UB archive.
+   Positive controls change one byte and expect a failure.
 3. **README figures** (`tools/readme_media.py --check`): the figure above equals the manuscript's figure data.
 4. **Release check** (`tools/check_release.py`) and its positive controls: no raw data, no writer identifiers, no
    container as large as a panel (9 writers or more) outside the listed synthetic places, no secret or local path, in
@@ -152,8 +154,10 @@ You need Python 3 with NumPy (the runs used Python 3.11.9 with NumPy 2.4.4 on Wi
 |---|---|---|
 | CoAuthor v1.0 | <https://coauthor.stanford.edu> (the session archive and the two metadata sheets) | `$DATA_DIR/coauthor/raw/` |
 | CS1 keystrokes, 2021 release | Harvard Dataverse, doi:[10.7910/DVN/BVOF7S](https://doi.org/10.7910/DVN/BVOF7S), version 7.0 | `$DATA_DIR/cs1/raw/2021/keystrokes.csv` |
+| UB keystroke dataset (check 18 only) | from its authors (Sun, &Ccedil;eker and Upadhyaya, 2016), under a data-use agreement that does not permit redistribution | `$DATA_DIR/UB_keystroke_dataset.zip` (or set `UB_ZIP`) |
 
-The SHA-256 of each file used is in the manuscript's Online Resource 1 (S3) and in the `run.sh` that reads it.
+The SHA-256 of each file used is in the manuscript's Online Resource 1 (S3) and in the `run.sh` that reads it (for
+the UB archive, in `20261223-paper3-ub-cross-day/run.sh` only).
 
 **Symbols only.** The kit needs only the standard library:
 
@@ -182,9 +186,12 @@ order is the order of the table above (directory names are dates).
   nulls are kept per writer (`results/replicates/`); they are made up by the code. Aggregates include, as in the
   manuscript, ranges over writers such as the pause share. For S14 the four real-data files of
   `20261126-per-person-weight-eye-v2/results/realdata/` that hold per-writer values (`main.json`,
-  `main_before_fix.json`, `pre.json`, `pre_before_fix.json`) are left out; `realdata.py` recomputes them.
+  `main_before_fix.json`, `pre.json`, `pre_before_fix.json`) are left out; `realdata.py` recomputes them. The UB
+  dataset of check 18 is not public: its authors share it under an agreement that does not permit redistribution,
+  so only aggregates computed from it (medians, quartiles, shares, counts and intervals over writers, without the
+  smallest or largest value) are released; the run wrote its per-writer values outside the repository.
 - **The lists of holdout writers.** The scripts redraw them from the data with the seeds in `SEED`
-  (`make_holdout.py`, `make_holdout_cs1.py`).
+  (`make_holdout.py`, `make_holdout_cs1.py`; for check 18, `holdout.py` from the file names in the UB archive).
 - **The rest of the development repository.** The experiments were copied from a private repository; the commit ids
   in the records refer to it and are given for the authors' own checks. `gse-commits.tsv` gives, for each file, when
   it was first and last committed there, so that a reader can compare when each set of conditions and each result
@@ -196,8 +203,10 @@ order is the order of the table above (directory names are dates).
   the manuscript's handling are replaced by a bracketed note (the SHA-256 recorded under `conditions` in its
   provenance files is that of the original); in the `conditions.md` of the two checks of 2026-12-17 the name of a
   manuscript version and a path that contains it are replaced by a bracketed note (the SHA-256 recorded as
-  `conditions_sha256` in their provenance files is that of the original). Every other file is byte-identical to the
-  commits in `gse-source.tsv`.
+  `conditions_sha256` in their provenance files is that of the original); in check 18 the default location of the UB
+  archive in `run.sh` (a path on the computer used) is replaced by `$DATA_DIR/UB_keystroke_dataset.zip` (the SHA-256
+  in its provenance file is that of the script as run), and the name of a manuscript version in two headings of
+  `notes.md` is replaced by a bracketed note. Every other file is byte-identical to the commits in `gse-source.tsv`.
 
 ## Citation and license
 
@@ -205,4 +214,5 @@ Please cite the archive (doi:[10.5281/zenodo.25333608](https://doi.org/10.5281/z
 the manuscript. Code (`tools/`, the Python files of `kit/symbols/`, the scripts under `experiments/`) is licensed
 under MIT or Apache-2.0 at your option; records, results, figures and documents under CC BY 4.0 (`LICENSE-docs`). The
 datasets keep their own terms: CoAuthor (Lee, Liang and Yang, CHI 2022) and the CS1 keystroke data (Edwards, Hart and
-Shrestha, Journal of Educational Data Mining, 2023).
+Shrestha, Journal of Educational Data Mining, 2023), and the UB keystroke dataset (Sun, &Ccedil;eker and Upadhyaya, IEEE
+WIFS 2016), which is available only from its authors.

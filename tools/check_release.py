@@ -99,6 +99,7 @@ BIG_OBJECTS = [  # (file, place, reason)
     (r"experiments/[^/]+/results/(selftest|selftest_inherited|mutations[^/]*/[^/]+)\.json", r"/P-LEAK/medians",
      "positive control on synthetic data"),
     (r"experiments/20261106-tau-mode-candidate/results/selftest\.json", r"", "the named checks of the self-test"),
+    (r"experiments/20261223-paper3-ub-cross-day/results/selftest\.json", r"", "the named checks of the self-test"),
     (_SENS + r"(plan|summary)\.json", r"/(plan/)?seconds", "run time of each replicate"),
     (_EYE + r"report/d6\.json", r"/secondary/#", "strands and steps of the synthetic calibration"),
     (r"experiments/20261127-window-overlap-dose/results/e2e_synth\.json", r"/steps",
@@ -152,6 +153,8 @@ TABLES = {  # files whose tables of 9 or more rows were read: rows are cells of 
     "experiments/20261217-paper3-empirical-bayes-shrinkage/notes.md",
     "experiments/20261217-paper3-empirical-bayes-shrinkage/results/tables.md",
     "experiments/20261217-paper3-ratio-same-smoothing/conditions.md",
+    "experiments/20261223-paper3-ub-cross-day/notes.md",
+    "experiments/20261223-paper3-ub-cross-day/results/tables.md",
 }
 ID_ALLOWED = {"kit/symbols/hashes/cs1_2021_sha256.csv": {"cs1-2021-subject"},
               "kit/symbols/hashes/coauthor_sha256.csv": {"coauthor-session"}}
@@ -210,7 +213,7 @@ def listing(root):
     paths = []
     for d, ds, fs in os.walk(root):
         ds[:] = sorted(x for x in ds if not (d == root and x == ".git"))
-        paths += [os.path.relpath(os.path.join(d, f), root) for f in sorted(fs)]
+        paths += [os.path.relpath(os.path.join(d, f), root).replace(os.sep, "/") for f in sorted(fs)]
     return paths, False
 
 

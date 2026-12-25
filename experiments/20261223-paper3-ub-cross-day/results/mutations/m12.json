@@ -1,0 +1,13 @@
+{
+ "run_id": "20261225T170713-2635455",
+ "mutate": [
+  "m12"
+ ],
+ "P-JOINT": {
+  "passed": false,
+  "made_example_found": true,
+  "cand_order_ok": true
+ },
+ "seconds": 0.02408909797668457,
+ "all_passed": false
+}

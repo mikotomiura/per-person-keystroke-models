@@ -39,6 +39,9 @@ KNOWN_LATER = {
         "the eighth version of the conditions, written after the result was read (a recorded deviation), only moved "
         "the place of the prespecified sentences in the manuscript; the recorded SHA-256 is the version in force at "
         "run time",
+    ("experiments/20261223-paper3-ub-cross-day/results/provenance.json", "run.sh"):
+        "in this release the default location of the UB archive (a path on the computer used) is replaced by "
+        "$DATA_DIR/UB_keystroke_dataset.zip; the recorded SHA-256 is that of the script as run",
 }
 OUTSIDE = {  # file name -> why it is not in the release
     "holdout.json": "list of holdout writers (redrawn by the scripts from the data and the seed)",
@@ -67,7 +70,7 @@ def check_imports():
         d, m = os.path.dirname(p), os.path.splitext(os.path.basename(p))[0]
         r = subprocess.run([sys.executable, "-I", "-B", "-c", "import sys; sys.path.insert(0, sys.argv[1]); import " + m, d],
                            capture_output=True, text=True, env=env)
-        rel = os.path.relpath(p, ROOT)
+        rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
         if r.returncode == 0:
             print("ok   import %s" % rel)
         else:
@@ -86,7 +89,7 @@ def release_files():
             with open(p, "rb") as fh:
                 b = fh.read()
             crlf = b.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
-            by_name.setdefault(f, []).append((os.path.relpath(p, ROOT), sha(b), sha(crlf)))
+            by_name.setdefault(f, []).append((os.path.relpath(p, ROOT).replace(os.sep, "/"), sha(b), sha(crlf)))
     return by_name
 
 
@@ -94,7 +97,7 @@ def check_provenance():
     by_name = release_files()
     counts = {"match": 0, "match_crlf": 0, "known_later": 0, "outside": 0}
     bad = []
-    provs = sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "experiments", "*", "results", "**",
+    provs = sorted(os.path.relpath(p, ROOT).replace(os.sep, "/") for p in glob.glob(os.path.join(ROOT, "experiments", "*", "results", "**",
                                                                             "provenance*.json"), recursive=True))
 
     def record(prov, key, v):
