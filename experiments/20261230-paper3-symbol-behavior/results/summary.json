@@ -1,0 +1,242 @@
+{
+ "panel15": {
+  "writers": 17,
+  "seconds": 486805,
+  "repeat_share_median_over_writers": 0.911,
+  "groups": {
+   "A": {
+    "share_of_seconds": 0.5855,
+    "pooled_medians": {
+     "del_share": 0.045,
+     "pauses": 1.0,
+     "run_len": 8.7143,
+     "since_last_s": 0.222
+    },
+    "directions": {
+     "del_share": {
+      "expected": "less",
+      "writers": 17,
+      "in_direction": 16,
+      "reading": "agrees"
+     },
+     "pauses": {
+      "expected": "less",
+      "writers": 17,
+      "in_direction": 17,
+      "reading": "agrees"
+     },
+     "run_len": {
+      "expected": "more",
+      "writers": 17,
+      "in_direction": 17,
+      "reading": "agrees"
+     }
+    }
+   },
+   "B": {
+    "share_of_seconds": 0.0033,
+    "pooled_medians": {
+     "del_share": 0.1408,
+     "pauses": 1,
+     "run_len": 10.9167,
+     "since_last_s": 14.101
+    },
+    "directions": {
+     "del_share": {
+      "expected": "more",
+      "writers": 11,
+      "in_direction": 11,
+      "reading": "agrees"
+     },
+     "run_len": {
+      "expected": "more",
+      "writers": 11,
+      "in_direction": 7,
+      "reading": "does not agree"
+     }
+    }
+   },
+   "C": {
+    "share_of_seconds": 0.3294,
+    "pooled_medians": {
+     "del_share": 0.0448,
+     "pauses": 2.0,
+     "run_len": 4.4167,
+     "since_last_s": 1.37
+    },
+    "directions": {
+     "del_share": {
+      "expected": "less",
+      "writers": 17,
+      "in_direction": 10,
+      "reading": "does not agree"
+     },
+     "run_len": {
+      "expected": "less",
+      "writers": 17,
+      "in_direction": 17,
+      "reading": "agrees"
+     }
+    }
+   },
+   "D": {
+    "share_of_seconds": 0.0772,
+    "pooled_medians": {
+     "del_share": 0.1429,
+     "pauses": 2.0,
+     "run_len": 2.3141,
+     "since_last_s": 7.4995
+    },
+    "directions": {
+     "del_share": {
+      "expected": "more",
+      "writers": 17,
+      "in_direction": 17,
+      "reading": "agrees"
+     },
+     "pauses": {
+      "expected": "more",
+      "writers": 17,
+      "in_direction": 16,
+      "reading": "agrees"
+     },
+     "run_len": {
+      "expected": "less",
+      "writers": 17,
+      "in_direction": 17,
+      "reading": "agrees"
+     }
+    }
+   },
+   "E": {
+    "share_of_seconds": 0.0047,
+    "pooled_medians": {
+     "del_share": 0.3131,
+     "pauses": 1.0,
+     "run_len": 6.9474,
+     "since_last_s": 0.125
+    }
+   }
+  }
+ },
+ "all43": {
+  "writers": 43,
+  "seconds": 588227,
+  "repeat_share_median_over_writers": 0.9103,
+  "groups": {
+   "A": {
+    "share_of_seconds": 0.5763,
+    "pooled_medians": {
+     "del_share": 0.0462,
+     "pauses": 1.0,
+     "run_len": 8.6667,
+     "since_last_s": 0.221
+    },
+    "directions": {
+     "del_share": {
+      "expected": "less",
+      "writers": 42,
+      "in_direction": 38,
+      "reading": "agrees"
+     },
+     "pauses": {
+      "expected": "less",
+      "writers": 42,
+      "in_direction": 40,
+      "reading": "agrees"
+     },
+     "run_len": {
+      "expected": "more",
+      "writers": 42,
+      "in_direction": 42,
+      "reading": "agrees"
+     }
+    }
+   },
+   "B": {
+    "share_of_seconds": 0.0035,
+    "pooled_medians": {
+     "del_share": 0.161,
+     "pauses": 2.0,
+     "run_len": 10.6667,
+     "since_last_s": 14.1265
+    },
+    "directions": {
+     "del_share": {
+      "expected": "more",
+      "writers": 13,
+      "in_direction": 13,
+      "reading": "agrees"
+     },
+     "run_len": {
+      "expected": "more",
+      "writers": 13,
+      "in_direction": 9,
+      "reading": "does not agree"
+     }
+    }
+   },
+   "C": {
+    "share_of_seconds": 0.3294,
+    "pooled_medians": {
+     "del_share": 0.0465,
+     "pauses": 2.0,
+     "run_len": 4.4167,
+     "since_last_s": 1.506
+    },
+    "directions": {
+     "del_share": {
+      "expected": "less",
+      "writers": 40,
+      "in_direction": 22,
+      "reading": "does not agree"
+     },
+     "run_len": {
+      "expected": "less",
+      "writers": 40,
+      "in_direction": 39,
+      "reading": "agrees"
+     }
+    }
+   },
+   "D": {
+    "share_of_seconds": 0.0862,
+    "pooled_medians": {
+     "del_share": 0.1515,
+     "pauses": 2,
+     "run_len": 2.25,
+     "since_last_s": 8.416
+    },
+    "directions": {
+     "del_share": {
+      "expected": "more",
+      "writers": 37,
+      "in_direction": 34,
+      "reading": "agrees"
+     },
+     "pauses": {
+      "expected": "more",
+      "writers": 37,
+      "in_direction": 30,
+      "reading": "agrees"
+     },
+     "run_len": {
+      "expected": "less",
+      "writers": 37,
+      "in_direction": 37,
+      "reading": "agrees"
+     }
+    }
+   },
+   "E": {
+    "share_of_seconds": 0.0046,
+    "pooled_medians": {
+     "del_share": 0.3091,
+     "pauses": 1,
+     "run_len": 7.0909,
+     "since_last_s": 0.12
+    }
+   }
+  }
+ }
+}

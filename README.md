@@ -13,14 +13,14 @@
   <img alt="Python 3.11 and 3.14" src="https://img.shields.io/badge/python-3.11%20%7C%203.14-4b8bbe">
   <img alt="NumPy 2.4 and 2.5" src="https://img.shields.io/badge/numpy-2.4%20%7C%202.5-4d77cf">
   <img alt="Data: not redistributed" src="https://img.shields.io/badge/data-not%20redistributed-5c5c5c">
-  <a href="https://doi.org/10.5281/zenodo.25628972"><img alt="DOI 10.5281/zenodo.25628972" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25628972-1682d4"></a>
+  <a href="https://doi.org/10.5281/zenodo.24395568"><img alt="DOI 10.5281/zenodo.24395568" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24395568-1682d4"></a>
 </p>
 
 <p align="center"><b>English</b> | <a href="README.ja.md">日本語</a></p>
 
 This repository accompanies the manuscript *Per-person sequence models of keystroke behaviour: what remains of the gain
 against stronger comparisons* (Mikoto Miura). It holds the symbolization kit, the fitting and evaluation code of the
-four analyses and the eighteen later checks, the conditions committed before each computation, the aggregate and
+four analyses and the nineteen later checks, the conditions committed before each computation, the aggregate and
 synthetic results, and the LaTeX sources of the manuscript and its supplement (Online Resource 1).
 
 ## The finding in one figure
@@ -96,19 +96,21 @@ the other writers, never on the held-out sessions of the writer being scored.
 | Check 16: empirical Bayes estimate of the shrinkage, post hoc (not in the sources under `paper/`) | `20261217-paper3-empirical-bayes-shrinkage` | `eb.py`, `vb.py`, `report.py` |
 | Check 17: gain and remainder at the same base smoothing, with intervals, post hoc (not in the sources under `paper/`) | `20261217-paper3-ratio-same-smoothing` | `ratio.py` |
 | Check 18: the same comparisons on records of the same writers taken about 28 days apart (UB keystroke dataset), post hoc (not in the sources under `paper/`) | `20261223-paper3-ub-cross-day` | `ml.py`, `ub_adapter.py`, `build_obs.py`, `holdout.py` |
+| Check 19: what the symbols stand for in the raw key presses (CoAuthor), post hoc (not in the sources under `paper/`) | `20261230-paper3-symbol-behavior` | `behavior.py` |
 | CS1 holdout draw and conversion | `20261104-cs1-landscape` | `make_holdout_cs1.py`, `build_cs1.py` |
 | CoAuthor conversion and holdout draw (upstream) | `20261031-*`, `20261101-*`, `20261102-*` (scripts only) | `convert.py`, `add_feat.py`, `build_coauthor.py`, `make_holdout.py` |
 
 Every experiment directory has `conditions*.md` (committed before its code or, for reanalyses of stored values,
 before its computation), `notes.md` (what was run and found), `SEED`, `run.sh` and `results/` with the aggregate
-values, the self-tests and the mutation tests. These records are in Japanese, as they were written; the manuscript is
+values, the self-tests and the mutation tests. Check 19 is a small exception: it uses no random numbers, so it has no
+`SEED`; its self-test runs at the start of `run.sh` and prints its result, and it has no mutation tests. These records are in Japanese, as they were written; the manuscript is
 the English account, and [`docs/conditions-summary.md`](docs/conditions-summary.md) summarizes every conditions
 document in English with its first commit time (the Japanese originals are authoritative).
 
 ## Repository map
 
 ```
-experiments/          the 24 experiment directories above (code, conditions, notes, aggregate results)
+experiments/          the 25 experiment directories above (code, conditions, notes, aggregate results)
 kit/symbols/          the symbolization kit: adapters, symbolizer, constants, self-test, conformance test,
                       per-record SHA-256 of the symbols of every CoAuthor session and CS1 2021 assignment
 paper/                LaTeX sources of the manuscript and Online Resource 1, figure data (paper/BUILD.md)
@@ -206,11 +208,12 @@ order is the order of the table above (directory names are dates).
   `conditions_sha256` in their provenance files is that of the original); in check 18 the default location of the UB
   archive in `run.sh` (a path on the computer used) is replaced by `$DATA_DIR/UB_keystroke_dataset.zip` (the SHA-256
   in its provenance file is that of the script as run), and the name of a manuscript version in two headings of
-  `notes.md` is replaced by a bracketed note. Every other file is byte-identical to the commits in `gse-source.tsv`.
+  `notes.md` is replaced by a bracketed note; in the `conditions.md` of check 19 the name of a manuscript version is
+  replaced by a bracketed note. Every other file is byte-identical to the commits in `gse-source.tsv`.
 
 ## Citation and license
 
-Please cite the archive (doi:[10.5281/zenodo.25628972](https://doi.org/10.5281/zenodo.25628972); `CITATION.cff`) and
+Please cite the archive (all versions, doi:[10.5281/zenodo.24395568](https://doi.org/10.5281/zenodo.24395568); `CITATION.cff`) and
 the manuscript. Code (`tools/`, the Python files of `kit/symbols/`, the scripts under `experiments/`) is licensed
 under MIT or Apache-2.0 at your option; records, results, figures and documents under CC BY 4.0 (`LICENSE-docs`). The
 datasets keep their own terms: CoAuthor (Lee, Liang and Yang, CHI 2022) and the CS1 keystroke data (Edwards, Hart and

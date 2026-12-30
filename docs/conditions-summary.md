@@ -516,3 +516,19 @@ Gates (synthetic only, before the real data). The controls of the τ-extension e
 Changes after the conditions, before the real data were symbolized (2026-12-25, appended to the original). (1) The SHA-256 of the archive was corrected (a copying error in one character; size and file date match the earlier record). (2) Readings of points the text left open: the symmetric τ is chosen by the main two-stage symmetric row and Rs = own(τ*) − shared(α*); when α* differs between writers, the panel is refitted at every chosen α and w's τ choice uses the other writers' values at w's α*; α* is chosen by the same quantity as in the symmetric refit; "rows every second" in P-UB means rows on the one-second grid from t0 and strictly increasing (gaps over one second are counted, not gated); F-b is not a comparison; controls that apply only to folds or to the earlier experiment are dropped. (3) The third condition of the inherited control P-TAU became "below the floor (shared minus prior mode) plus 0.02" because with this seed the floor in the synthetic data is 0.0265. (4) After a code review, controls P-MAINQ, P-SELA and P-RUN and mutations y7 and y8 were added; "not replicated" and "not replicated (no basis for the comparison)" count as the same panel word; aggregate counts of presses under held modifiers were added to the build check (not a gate).
 
 Status. Conditions committed before the code and the symbols; the four changes above were appended before the real data were symbolized. [Note of this summary, not in the original: the dataset was chosen after the CoAuthor results were known, so the manuscript counts this check as post hoc.]
+
+## experiments/20261230-paper3-symbol-behavior/conditions.md
+
+First commit: 2026-12-30T13:43:32Z.
+
+Purpose. To check whether words for behavior may be attached to the symbols. A post hoc description, after the main results were known; it adds no claim and changes no main result.
+
+Data. The same CoAuthor sessions as the main analyses (875 sessions with one observed segment; the writers set aside are not in them). The words are judged on the 15-session panel (17 writers with at least 20 sessions); all 43 writers are given for reference. Only aggregates are written.
+
+Measures. For each second, from the raw key presses of the preceding 30 s and without the composite values: the share of deletions (missing if there is no press), the number of pauses of 2 s or more (one more if the last press is 2 s or more before that second), the mean run length (a run continues while successive presses are less than 300 ms apart), and the seconds since the last press.
+
+Groups and expected directions, against the same writer's other seconds (symbol = 5 × x bin + y bin). A (x 0–1, y 3–4): fewer deletions, fewer pauses, longer runs. B (x 2–4, y 3–4): more deletions, longer runs. C (x 0–1, y 0–2): fewer deletions, shorter runs. D (x 2–4, y 0–2): more deletions, more pauses, shorter runs. E (symbol 25): fixed by definition, not judged.
+
+Reading rules, fixed before the computation. Writers with fewer than 60 seconds in a group are not counted; with fewer than 10 counted writers the group is not judged. A direction "agrees" if at least 80% of the counted writers show it. The words of a group are used only if all its directions agree; if only some agree, only those are put into words. The share of seconds whose symbol equals that of the second before is reported only to explain the overlapping windows.
+
+Gates. The self-test on made-up key presses must pass, and the counts must be 17 writers, 43 writers and 875 sessions; otherwise the run stops.
