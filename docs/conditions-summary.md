@@ -532,3 +532,55 @@ Groups and expected directions, against the same writer's other seconds (symbol 
 Reading rules, fixed before the computation. Writers with fewer than 60 seconds in a group are not counted; with fewer than 10 counted writers the group is not judged. A direction "agrees" if at least 80% of the counted writers show it. The words of a group are used only if all its directions agree; if only some agree, only those are put into words. The share of seconds whose symbol equals that of the second before is reported only to explain the overlapping windows.
 
 Gates. The self-test on made-up key presses must pass, and the counts must be 17 writers, 43 writers and 875 sessions; otherwise the run stops.
+
+## experiments/20261231-matched-smoothing-null/conditions.md
+
+First commit: 2026-12-30T15:02:01Z.
+
+Purpose. The remainder after matching the smoothing of both sides (3.38e-3 at k = 5, 5.17e-3 at k = 15, seen before this check was designed: post hoc) is compared with what the same procedure leaves in panels of synthetic writers without per-person differences; planted differences of 0.01 and 0.03 test what it can detect. The main results are not changed.
+
+Data. From the real data only the parameters shared by all writers are used (the second null's model, refitted on this computer; if its SHA-256 differed from the earlier file, that would be recorded). The writers set aside are not read.
+
+Design. Two generators (G1, the made-up parameters of the sensitivity check; G2, the shared 3-state AR-HMM of the real data), panels of 17 writers with 20 units and 26 further writers with 5, evaluation on the last 5 units. No difference: seeds 0 to 14; 0.01 and 0.03: seeds 0 to 9 each, with the mixing weights calibrated earlier. Only the 3-state AR-HMM.
+
+Procedure. For each base multiplier α in {0.03, 0.1, 0.3, 1, 3} the shared models are fitted; α*(w) maximizes the median gain of the shared model over α = 1 among the other panel writers; the own model of w uses the base α* and τ*(w), chosen by the median of own minus own chain among the other writers (ties: larger τ). Main quantity: own(α*, τ*) minus shared(α*), median and share over 17 writers.
+
+Rules, as in the ten-seed check. U is the largest median of the first five no-difference seeds; detection means a median above U and a share of at least 0.8; the false-alarm rate comes from seeds 5 to 14 and must be at most 0.2 for the rule to be used.
+
+Readings, fixed before the results. N1: the rule can be used for both generators and both k and the real values exceed U: the remainder exceeds what writers without differences left, but the null has no carry-over or topic differences, so it is not evidence of stable habits. N2: for some generator both real values are at most U: the remainder is not read as evidence about writers. N3: otherwise, values only. In every case the statement that stable differences remain undecided is kept.
+
+Gates. P-PRIOR, P-SELF, P-FULL, P-SELW and P-SIGN; four mutations must each turn the named gate red. Time rule: if the first replicate projects more than 14 hours for the 70 replicates, the 0.01 level is dropped.
+
+## experiments/20261231-null-outside-candidates/conditions.md
+
+First commit: 2026-12-31T03:04:37Z (together with the code, before the computation).
+
+Purpose. Post hoc. The matched-smoothing comparison on synthetic writers whose true model is outside the candidates: `matched.py` unchanged, the generator replaced by a five-state AR-HMM (`make_m0(5, 2026111001)`), the fitted form still three states. No differences; 15 replicates (seeds 0 to 14); k = 5 and 15.
+
+Readings. O1: at both k all 15 replicates are below the real values (3.38e-3 and 5.17e-3): one form outside the candidates does not produce this size without differences. O2: at least one replicate reaches the real value: misfit alone can produce it, and the claims are narrowed. If the k differ, each is written separately. Reported beside it: replicates above the U of generators G1 and G2, and the effect of the shared smoothing. Only this one form outside the candidates is tested.
+
+## experiments/20261231-nonoverlap-tuned-baselines/conditions.md
+
+First commit: 2026-12-31T03:04:37Z (together with the code, before the computation). An addition for the main coding was committed at 2026-12-31T03:20:25Z, after the results for the non-overlapping windows and before its own computation.
+
+Purpose. Post hoc. The pseudo-count 0.5 of the writer's own chain had not been re-chosen for the non-overlapping windows. Data, splits, panels, fits and seed as in the unsmoothed check (column n).
+
+Comparison. Own side: the 3-state HMM with τ chosen on other writers; the two-stage choice beside it. Opponents, each tuned on the other writers: (1) own chain with pseudo-count β in {0.5, 0.01, 0.03, 0.1, 0.3, 1, 2, 5, 10}; (2) own chain pulled toward the writer's own symbol frequencies, c in {1, 0.3, 3, 10, 30, 100, 300}; (3) own chain pulled toward the chain of other writers; (4) own frequencies only. Median over writers, share, bootstrap interval (2,000). CoAuthor, 15-session panel, k = 5 and 15; CS1 at k = 5 beside it.
+
+Readings, over opponents 1 to 3. S (kept): every median above 0 and every share at least 0.8. M (weak): every median above 0, some share below 0.8. R (withdrawn): some median at most 0; the statement that the per-person model passes both comparisons in non-overlapping windows is then withdrawn. The addition applies the same rule to the chosen form in the main coding.
+
+Gates. Aggregates equal the stored ones to a relative 1e-9; β = 0.5 equals the stored chain; w's values do not affect w's choice; rows sum to 1; two mutations. The pseudo-counts of the own side stay fixed, which is unfavorable to the per-person model. No synthetic check.
+
+## experiments/20261231-nonoverlap-both-tuned/conditions.md
+
+First commit: 2026-12-31T04:36:26Z (together with the code, before the computation). An addition was committed at 2026-12-31T04:40:59Z, after the first results (reading M at both k) and before its own computation.
+
+Purpose. Post hoc. The previous check tuned only the chain. Here every pseudo-count of the HMM and of its shared model is multiplied by α in {1, 0.01, 0.03, 0.1, 0.3, 3, 10}, with the shared models refitted at each α; (α, τ) are chosen on the other writers. A joint choice including the form is reported beside it. CoAuthor only, non-overlapping windows, k = 5 and 15.
+
+Opponents. As in the previous check; the chain pulled toward other writers also has its (α, τ) chosen. For the comparison with the shared HMM, the α of the shared model is the one most favorable to it on the other writers.
+
+Readings, by k. S: ahead of all three chains with shares of at least 0.8. M: all medians above 0 but some share below 0.8. R: some median at most 0. "Equivalent" is never written, and the earlier R (one side tuned) is reported whatever the result.
+
+Addition. A chain pulled toward the writer's frequencies whose own pseudo-count is chosen too (unfavorable to the HMM). The readings are applied again with it, this second reading is the main one, and no further tuning is added.
+
+Gates. α = 1 reproduces the stored aggregates to 1e-9; with α = 1 only, the joint choice equals the earlier two-stage values; the multiplier takes effect; w's values do not affect w's choice; two mutations. No synthetic check.

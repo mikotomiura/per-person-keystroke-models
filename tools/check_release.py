@@ -70,6 +70,7 @@ _SENS = r"experiments/(2026111[0-3]-(per-person-sensitivity|sensitivity-mode-dec
         r"null-from-shared)|20261130-gain-source)/results/"
 _EYE = r"experiments/(20261122-per-person-weight-eye|20261126-per-person-weight-eye-v2)/results/"
 _GAIN = r"experiments/20261130-gain-source/"
+_NULL = r"experiments/20261231-(matched-smoothing-null|null-outside-candidates)/results/"
 SYNTHETIC = [  # (file, place in the JSON, reason); [#] stands for any index, # for any numeric key
     (_SENS + r"(replicates/\d+|rerep_\d+)\.json", r"/(lams|planted|writers)", "synthetic writers of one replicate"),
     (_SENS + r"summary\.json", r"/cells(\[#\]/values/(main|g))?",
@@ -91,6 +92,12 @@ SYNTHETIC = [  # (file, place in the JSON, reason); [#] stands for any index, # 
      "file names changed in the work tree at run time"),
     (r"experiments/20261217-paper3-empirical-bayes-shrinkage/results/summary\.json", r"/grid",
      "the grid of tau values searched by the empirical Bayes estimate"),
+    (_NULL + r"replicates/\d+\.json", r"/(alpha|g|smoothing|k/#/(d|tau))",
+     "synthetic writers of one replicate of checks 20 and 21"),
+    (_NULL + r"(plan|summary)\.json", r"/(plan/)?kept", "replicate numbers of check 20"),
+    (_NULL + r"summary\.json", r"/cells/(G[12] k=\d+/(null|null_share|planted/#)|#/(median|share))",
+     "one value per synthetic replicate"),
+    (_NULL + r"summary\.json", r"/smoothing(/G[12])?", "one value per synthetic replicate"),
     (r"kit/symbols/constants\.json", r"/key_categories/feature", "list of key categories"),
     (r"\.zenodo\.json", r"", "archive metadata"),
 ]

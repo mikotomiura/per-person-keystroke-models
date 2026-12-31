@@ -19,7 +19,7 @@
 <p align="center"><a href="README.md">English</a> | <b>日本語</b></p>
 
 この repo は、原稿 *Per-person sequence models of keystroke behaviour: what remains of the gain against stronger
-comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 つの解析と後の 19 の確かめの当てはめと評価のコード、
+comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 つの解析と後の 23 の確かめの当てはめと評価のコード、
 計算の前にコミットした条件、集計と合成の値、原稿と補足（Online Resource 1）の LaTeX を収めています。
 
 ## 1 枚の図で見る結果
@@ -39,6 +39,11 @@ comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 �
 - **残りは、人ごとの違いを示しも否定もしない。** 人ごとの違いの無い合成の書き手でも同じ程度の残りが出た。
   3 &times; 10<sup>-2</sup> までの植えた違いは安定しては見つからなかった。他の読み（両側の平滑の当て直し・CS1）と
   限界は原稿にあります。
+- **後の確かめで 2 点が細かくなった（確かめ 20〜23・事後）。** 両側の平滑をそろえると約 3〜5 &times; 10<sup>-3</sup> nats が残り、
+  人ごとの違いの無い合成のパネルのどれよりも大きかった（合成は最大 4.2 &times; 10<sup>-4</sup>）。植えた違い 10<sup>-2</sup> は、
+  15 回では確実に見つかったが、5 回では生成器の 1 つで見つからないことが多かった。残りが何を映すかは決まらない。重ならない窓では、
+  人ごとの 3 状態 HMM は共通のモデルに全員で勝つ（合成では確かめていない）が、両側を調整すると、同じ書き手のいちばん強い連鎖
+  への優位ははっきりしない（17 人中 12 人と 11 人・どちらの区間も 0 を含む）。
 
 図の値は CoAuthor の 15 セッションのパネル（17 人）の書き手の中央値で、`paper/figdata/`（原稿の図 3）から読んでいます。
 `tools/readme_media.py --check` が、上の図がその値そのものであることを確かめます。
@@ -93,20 +98,25 @@ comparisons*（三浦尊統）に付く公開物です。記号化の kit、4 �
 | 確かめ 17: 同じ基の平滑での得と残りの比と区間・事後（`paper/` の原稿には無い） | `20261217-paper3-ratio-same-smoothing` | `ratio.py` |
 | 確かめ 18: 約 28 日おきに取った同じ書き手の記録（UB の打鍵データ）での同じ比べ・事後（`paper/` の原稿には無い） | `20261223-paper3-ub-cross-day` | `ml.py`, `ub_adapter.py`, `build_obs.py`, `holdout.py` |
 | 確かめ 19: 記号が元の打鍵で何に当たるか（CoAuthor）・事後（`paper/` の原稿には無い） | `20261230-paper3-symbol-behavior` | `behavior.py` |
+| 確かめ 20: 両側の平滑をそろえたときの残りを、違いの無い・ある合成の書き手で・事後（`paper/` の原稿には無い） | `20261231-matched-smoothing-null` | `matched.py` |
+| 確かめ 21: 同じことを、真の型が候補の外（5 状態）のとき・事後（`paper/` の原稿には無い） | `20261231-null-outside-candidates` | `outside.py` |
+| 確かめ 22: 重ならない窓と主な符号化で、本人の連鎖の側を調整した比べ・事後（`paper/` の原稿には無い） | `20261231-nonoverlap-tuned-baselines` | `tuned.py` |
+| 確かめ 23: 重ならない窓で、両側の足す値を調整した比べ・事後（`paper/` の原稿には無い） | `20261231-nonoverlap-both-tuned` | `both.py` |
 | CS1 の取り置きの抽選と変換 | `20261104-cs1-landscape` | `make_holdout_cs1.py`, `build_cs1.py` |
 | CoAuthor の変換と取り置きの抽選（上流） | `20261031-*`・`20261101-*`・`20261102-*`（スクリプトだけ） | `convert.py`, `add_feat.py`, `build_coauthor.py`, `make_holdout.py` |
 
 どの実験のディレクトリにも、`conditions*.md`（コードの前に、保存した値の再解析では計算の前にコミット）、
 `notes.md`（回したことと分かったこと）、`SEED`、`run.sh`、集計の値・自己検査・変異テストを入れた `results/` が
 あります。確かめ 19 だけは例外で、乱数を使わないので `SEED` は無く、自己検査は `run.sh` の初めに回って結果を
-画面に出し、変異テストはありません。記録は書いたときのまま日本語です。英語の説明は原稿で、
+画面に出し、変異テストはありません。確かめ 21〜23 は条件とコードを同じコミットで計算の前に入れました。種は `SEED` で
+なく条件に書いてあり、確かめ 21 は確かめ 20 の自己検査を使い、自分の変異テストはありません。記録は書いたときのまま日本語です。英語の説明は原稿で、
 [`docs/conditions-summary.md`](docs/conditions-summary.md) が条件の文書すべての英語の要約（最初のコミットの時刻つき）
 です。正本は日本語の原文です。
 
 ## 中身の地図
 
 ```
-experiments/          上の表の 25 の実験（コード・条件・notes・集計の結果）
+experiments/          上の表の 29 の実験（コード・条件・notes・集計の結果）
 kit/symbols/          記号化の kit: 読み込み・記号器・定数・自己検査・適合検査、
                       CoAuthor の全セッションと CS1 2021 の全課題の記号の SHA-256
 paper/                原稿と Online Resource 1 の LaTeX、図の値（paper/BUILD.md）
@@ -196,7 +206,7 @@ replay の道具 `gse-replay`（SHA-256 `26cae610…33bb3`）を呼びます。�
   注に置き換えました（その provenance の `conditions_sha256` に記録した SHA-256 は元の版のものです）。確かめ 18 で、
   `run.sh` の UB の書庫の既定の場所（使った計算機のパス）を `$DATA_DIR/UB_keystroke_dataset.zip` に置き換え（その
   provenance の SHA-256 は実行したときの版のものです）、`notes.md` の 2 つの見出しの原稿の版の名を角括弧の注に
-  置き換えました。確かめ 19 の `conditions.md` で、原稿の版の名を角括弧の注に置き換えました。他のファイルは
+  置き換えました。確かめ 19 と 20 の `conditions.md` で、原稿の版の名を角括弧の注に置き換えました。他のファイルは
   すべて `gse-source.tsv` のコミットとバイト単位で同じです。
 
 ## 引用と許諾

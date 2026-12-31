@@ -9,8 +9,10 @@ abstract: >-
   One later check repeats the comparisons on records of the same writers taken about 28 days apart (UB
   keystroke dataset; aggregates only, as its data-use agreement does not permit redistribution).
   One further check relates the symbols to the raw key presses (aggregates only).
+  Four further checks match or tune the smoothing of both sides, on synthetic writers and in windows that do not
+  overlap.
   The archive holds the symbolization kit with per-record hashes of the symbols, the fitting and evaluation code of
-  four analyses and nineteen later checks, the conditions committed before each computation (in Japanese, with an
+  four analyses and twenty-three later checks, the conditions committed before each computation (in Japanese, with an
   English summary), the aggregate and synthetic results, checks of the SHA-256 records, and the manuscript sources.
   The data and per-writer values of real writers are not included.
 authors:
@@ -24,8 +26,8 @@ license:
   - CC-BY-4.0
 doi: 10.5281/zenodo.24395568
 repository-code: "https://github.com/mikotomiura/per-person-keystroke-models"
-version: 1.4.0
-date-released: 2026-12-30
+version: 1.5.0
+date-released: 2026-12-31
 keywords:
   - personalization
   - user modelling

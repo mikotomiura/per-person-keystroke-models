@@ -1,0 +1,41 @@
+reading {'5': 'M', '15': 'M'} reading2 {'5': 'M', '15': 'M'} gate True {'compared': 4469, 'bad': 0}
+k=5 shared alpha {'0.1': 9, '0.01': 8}
+  chosen hmm3         {'hmm3 0.3 100': 16, 'hmm3 0.1 100': 1}
+  chosen joint        {'hmm3 0.3 100': 16, 'hmm3 0.1 100': 1}
+  chosen chain_add    {'0.1': 17}
+  chosen chain_back   {'100': 16, '30': 1}
+  chosen freq         {'0.3': 8, '0.1': 8, '0.01': 1}
+  chosen chain_shared {'ar1 0.01 100': 17}
+  chosen chain_back2  {'100 0.3': 16, '300 0.1': 1}
+  hmm3 - chain_add       0.3037 (0.94) [0.1498, 0.4188]
+  hmm3 - chain_back      0.0553 (0.94) [0.0296, 0.0763]
+  hmm3 - chain_shared    0.0448 (0.71) [-0.0079, 0.1203]
+  hmm3 - freq            0.0135 (0.65) [-0.0059, 0.1263]
+  hmm3 - chain_back2     0.0369 (0.94) [0.0202, 0.0686]
+  joint - chain_add      0.3037 (0.94) [0.1498, 0.4188]
+  joint - chain_back     0.0553 (0.94) [0.0296, 0.0763]
+  joint - chain_shared   0.0448 (0.71) [-0.0079, 0.1203]
+  joint - freq           0.0135 (0.65) [-0.0059, 0.1263]
+  joint - chain_back2    0.0369 (0.94) [0.0202, 0.0686]
+  hmm3 - fixed chain     0.3920 (1.00) [0.3179, 0.4329]
+  hmm3 - shared          0.0798 (1.00) [0.0381, 0.1291]
+k=15 shared alpha {'0.1': 9, '0.01': 8}
+  chosen hmm3         {'hmm3 0.1 100': 15, 'hmm3 0.01 100': 1, 'hmm3 0.3 0': 1}
+  chosen joint        {'hmm3 0.1 100': 15, 'hmm3 0.01 100': 1, 'hmm3 0.3 0': 1}
+  chosen chain_add    {'0.1': 17}
+  chosen chain_back   {'100': 17}
+  chosen freq         {'0.3': 9, '0.01': 8}
+  chosen chain_shared {'ar1 0.03 1000': 8, 'ar1 0.01 100': 3, 'ar1 0.1 100': 5, 'ar1 0.01 1000': 1}
+  chosen chain_back2  {'100 0.3': 8, '100 0.1': 7, '300 0.3': 1, '100 0.03': 1}
+  hmm3 - chain_add       0.1273 (0.94) [0.0529, 0.1776]
+  hmm3 - chain_back      0.0175 (0.76) [0.0019, 0.0235]
+  hmm3 - chain_shared    0.0802 (0.94) [0.0670, 0.1547]
+  hmm3 - freq            0.0267 (0.76) [0.0024, 0.0724]
+  hmm3 - chain_back2     0.0160 (0.65) [-0.0021, 0.0290]
+  joint - chain_add      0.1273 (0.94) [0.0529, 0.1776]
+  joint - chain_back     0.0175 (0.76) [0.0019, 0.0235]
+  joint - chain_shared   0.0802 (0.94) [0.0670, 0.1547]
+  joint - freq           0.0267 (0.76) [0.0024, 0.0724]
+  joint - chain_back2    0.0160 (0.65) [-0.0021, 0.0290]
+  hmm3 - fixed chain     0.1511 (1.00) [0.1335, 0.2067]
+  hmm3 - shared          0.1123 (1.00) [0.0738, 0.1627]

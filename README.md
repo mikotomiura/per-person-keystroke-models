@@ -20,7 +20,7 @@
 
 This repository accompanies the manuscript *Per-person sequence models of keystroke behaviour: what remains of the gain
 against stronger comparisons* (Mikoto Miura). It holds the symbolization kit, the fitting and evaluation code of the
-four analyses and the nineteen later checks, the conditions committed before each computation, the aggregate and
+four analyses and the twenty-three later checks, the conditions committed before each computation, the aggregate and
 synthetic results, and the LaTeX sources of the manuscript and its supplement (Online Resource 1).
 
 ## The finding in one figure
@@ -41,6 +41,12 @@ synthetic results, and the LaTeX sources of the manuscript and its supplement (O
 - **The remainder neither shows nor rules out per-person differences.** Synthetic writers without per-person
   differences left a similar remainder, and planted differences up to 3 &times; 10<sup>-2</sup> were not reliably
   detected. The manuscript gives the other readings (the symmetric refit, CS1) and every limit.
+- **Later checks narrow both points (checks 20 to 23, post hoc).** With the smoothing of both sides matched, about
+  3 to 5 &times; 10<sup>-3</sup> nats remained, more than any of the simulated panels without per-person differences
+  left (at most 4.2 &times; 10<sup>-4</sup>); planted differences of 10<sup>-2</sup> were detected reliably at fifteen
+  sessions but, for one of the two generators, not at five, and what the remainder reflects stays open. In windows that do not overlap, the per-person
+  three-state HMM beats its shared model for every writer (not checked by simulation), but once both sides are tuned its lead over the strongest
+  chain of the same writer is not clear (12 and 11 of 17 writers; both intervals include 0).
 
 The plotted values are medians over the 17 writers of the 15-session CoAuthor panel, read from
 `paper/figdata/` (Figure 3 of the manuscript); `tools/readme_media.py --check` confirms that the figure above holds
@@ -97,20 +103,26 @@ the other writers, never on the held-out sessions of the writer being scored.
 | Check 17: gain and remainder at the same base smoothing, with intervals, post hoc (not in the sources under `paper/`) | `20261217-paper3-ratio-same-smoothing` | `ratio.py` |
 | Check 18: the same comparisons on records of the same writers taken about 28 days apart (UB keystroke dataset), post hoc (not in the sources under `paper/`) | `20261223-paper3-ub-cross-day` | `ml.py`, `ub_adapter.py`, `build_obs.py`, `holdout.py` |
 | Check 19: what the symbols stand for in the raw key presses (CoAuthor), post hoc (not in the sources under `paper/`) | `20261230-paper3-symbol-behavior` | `behavior.py` |
+| Check 20: remainder with the smoothing of both sides matched, on synthetic writers without and with differences, post hoc (not in the sources under `paper/`) | `20261231-matched-smoothing-null` | `matched.py` |
+| Check 21: the same with a true model outside the candidates (five states), post hoc (not in the sources under `paper/`) | `20261231-null-outside-candidates` | `outside.py` |
+| Check 22: non-overlapping windows, and the main coding, against tuned chains of the same writer, post hoc (not in the sources under `paper/`) | `20261231-nonoverlap-tuned-baselines` | `tuned.py` |
+| Check 23: non-overlapping windows with the pseudo-counts of both sides tuned, post hoc (not in the sources under `paper/`) | `20261231-nonoverlap-both-tuned` | `both.py` |
 | CS1 holdout draw and conversion | `20261104-cs1-landscape` | `make_holdout_cs1.py`, `build_cs1.py` |
 | CoAuthor conversion and holdout draw (upstream) | `20261031-*`, `20261101-*`, `20261102-*` (scripts only) | `convert.py`, `add_feat.py`, `build_coauthor.py`, `make_holdout.py` |
 
 Every experiment directory has `conditions*.md` (committed before its code or, for reanalyses of stored values,
 before its computation), `notes.md` (what was run and found), `SEED`, `run.sh` and `results/` with the aggregate
 values, the self-tests and the mutation tests. Check 19 is a small exception: it uses no random numbers, so it has no
-`SEED`; its self-test runs at the start of `run.sh` and prints its result, and it has no mutation tests. These records are in Japanese, as they were written; the manuscript is
+`SEED`; its self-test runs at the start of `run.sh` and prints its result, and it has no mutation tests. In checks 21 to 23 the conditions and the code were committed together,
+before the computation; their seeds are given in the conditions instead of a `SEED` file, and check 21 reuses the
+self-test of check 20 and has no mutation tests of its own. These records are in Japanese, as they were written; the manuscript is
 the English account, and [`docs/conditions-summary.md`](docs/conditions-summary.md) summarizes every conditions
 document in English with its first commit time (the Japanese originals are authoritative).
 
 ## Repository map
 
 ```
-experiments/          the 25 experiment directories above (code, conditions, notes, aggregate results)
+experiments/          the 29 experiment directories above (code, conditions, notes, aggregate results)
 kit/symbols/          the symbolization kit: adapters, symbolizer, constants, self-test, conformance test,
                       per-record SHA-256 of the symbols of every CoAuthor session and CS1 2021 assignment
 paper/                LaTeX sources of the manuscript and Online Resource 1, figure data (paper/BUILD.md)
@@ -209,7 +221,7 @@ order is the order of the table above (directory names are dates).
   archive in `run.sh` (a path on the computer used) is replaced by `$DATA_DIR/UB_keystroke_dataset.zip` (the SHA-256
   in its provenance file is that of the script as run), and the name of a manuscript version in two headings of
   `notes.md` is replaced by a bracketed note; in the `conditions.md` of check 19 the name of a manuscript version is
-  replaced by a bracketed note. Every other file is byte-identical to the commits in `gse-source.tsv`.
+  replaced by a bracketed note, and so is the one in the `conditions.md` of check 20. Every other file is byte-identical to the commits in `gse-source.tsv`.
 
 ## Citation and license
 
